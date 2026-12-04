@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>జై శ్రీరామ్ — Order Form</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 50%, #ecfeff 100%);
+      min-height: 100vh;
+    }
+    .telugu {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1.5px solid #312e81 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      input {
+        border-color: transparent !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 text-slate-800">
+  <div class="max-w-lg mx-auto">
+    <!-- Main Order Pad Card -->
+    <div class="print-card bg-white rounded-2xl shadow-xl border border-indigo-100 overflow-hidden">
+      <!-- Top Header -->
+      <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white px-4 py-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="telugu text-lg sm:text-xl font-extrabold tracking-wide drop-shadow-sm">
+              జై శ్రీరామ్
+            </div>
+            <div class="text-[11px] font-medium text-indigo-100 uppercase tracking-wider">
+              Order Form
+            </div>
+          </div>
+          <div class="bg-white/20 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-white/30 text-right">
+            <label for="orderDate" class="block text-[10px] font-semibold uppercase tracking-wider text-indigo-100">Date</label>
+            <input
+              id="orderDate"
+              type="date"
+              class="bg-transparent text-white text-xs sm:text-sm font-bold focus:outline-none cursor-pointer"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Info Section -->
+      <div class="p-3 sm:p-4 bg-gradient-to-b from-indigo-50/70 to-white border-b border-indigo-100 space-y-2.5">
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-7">
+            <label for="custName" class="telugu block text-[11px] font-bold text-indigo-700 mb-0.5">
+              పేరు <span class="font-sans font-medium text-slate-400">(Name)</span>
+            </label>
+            <input
+              id="custName"
+              type="text"
+              placeholder="Customer Name"
+              class="w-full px-2.5 py-1.5 text-sm font-semibold text-slate-800 bg-white border border-indigo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            />
+          </div>
+          <div class="col-span-5">
+            <label for="custCell" class="telugu block text-[11px] font-bold text-pink-700 mb-0.5">
+              సెల్ <span class="font-sans font-medium text-slate-400">(Cell)</span>
+            </label>
+            <input
+              id="custCell"
+              type="tel"
+              placeholder="Phone No."
+              class="w-full px-2.5 py-1.5 text-sm font-semibold text-slate-800 bg-white border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400"
+            />
+          </div>
+        </div>
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-7">
+            <label for="custAddress" class="telugu block text-[11px] font-bold text-teal-700 mb-0.5">
+              అడ్రస్ <span class="font-sans font-medium text-slate-400">(Address)</span>
+            </label>
+            <input
+              id="custAddress"
+              type="text"
+              placeholder="Shop / Village / Address"
+              class="w-full px-2.5 py-1.5 text-sm font-medium text-slate-800 bg-white border border-teal-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-400"
+            />
+          </div>
+          <div class="col-span-5">
+            <label for="custAltPhone" class="telugu block text-[11px] font-bold text-purple-700 mb-0.5">
+              సెల్ 2 <span class="font-sans font-medium text-slate-400">(Alt Phone)</span>
+            </label>
+            <input
+              id="custAltPhone"
+              type="tel"
+              placeholder="Alt Phone No."
+              class="w-full px-2.5 py-1.5 text-sm font-semibold text-slate-800 bg-white border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+            />
+          </div>
+        </div>
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-6">
+            <label for="deliveryDate" class="block text-[11px] font-bold text-sky-700 mb-0.5">
+              Delivery Date
+            </label>
+            <input
+              id="deliveryDate"
+              type="date"
+              class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white border border-sky-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400"
+            />
+          </div>
+          <div class="col-span-6">
+            <label for="deliveryTime" class="block text-[11px] font-bold text-amber-700 mb-0.5">
+              Delivery Time
+            </label>
+            <input
+              id="deliveryTime"
+              type="time"
+              class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white border border-amber-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick-Tap Item Chips -->
+      <div class="no-print px-3 py-2 bg-amber-50/70 border-b border-amber-100">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider">Quick Add Item</span>
+          <span class="text-[10px] text-amber-600 font-medium">Tap to add row</span>
+        </div>
+        <div id="quickChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Order Table (5 Columns matching pad: నెం | వివరము | Qty | రేటు | మొత్తం) -->
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-sm">
+          <thead>
+            <tr class="bg-gradient-to-r from-indigo-700 to-blue-600 text-white text-xs">
+              <th class="telugu py-2 px-1.5 text-center font-bold w-9 border-r border-indigo-500/40">నెం</th>
+              <th class="telugu py-2 px-2 text-left font-bold border-r border-indigo-500/40">వివరము</th>
+              <th class="py-2 px-1.5 text-center font-bold w-14 border-r border-indigo-500/40">Qty</th>
+              <th class="telugu py-2 px-1.5 text-right font-bold w-16 border-r border-indigo-500/40">రేటు</th>
+              <th class="telugu py-2 px-2 text-right font-bold w-20">మొత్తం</th>
+              <th class="no-print w-7"></th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody" class="divide-y divide-indigo-100"></tbody>
+          <tfoot>
+            <tr class="bg-indigo-50/90 border-t-2 border-indigo-200 font-bold text-xs sm:text-sm">
+              <td class="py-2 px-1.5 text-center text-indigo-400">#</td>
+              <td class="py-2 px-2 text-indigo-900 flex items-center justify-between gap-1">
+                <span>Total Items</span>
+                <button
+                  id="addRowBtn"
+                  type="button"
+                  class="no-print inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold shadow-sm transition"
+                >
+                  + Row
+                </button>
+              </td>
+              <td class="py-2 px-1.5 text-center">
+                <span id="totalQtyBadge" class="inline-block min-w-[28px] px-1.5 py-0.5 rounded-full bg-amber-400 text-amber-950 font-extrabold text-xs shadow-sm">
+                  0
+                </span>
+              </td>
+              <td class="py-2 px-1.5 text-right text-slate-400 text-xs">Sub</td>
+              <td id="subTotalCell" class="py-2 px-2 text-right font-extrabold text-indigo-900">₹0</td>
+              <td class="no-print"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Summary Section: Total | Advance | Balance -->
+      <div class="p-3 sm:p-4 bg-gradient-to-b from-slate-50 to-white border-t border-indigo-100 space-y-2.5">
+        <div class="grid grid-cols-3 gap-2">
+          <!-- Total -->
+          <div class="rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-2.5 shadow-sm">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Total</div>
+            <div id="grandTotalDisplay" class="text-base sm:text-lg font-extrabold mt-0.5 truncate">₹0</div>
+          </div>
+
+          <!-- Advance -->
+          <div class="rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white p-2.5 shadow-sm">
+            <label for="advanceInput" class="block text-[11px] font-bold uppercase tracking-wider text-amber-50">Advance</label>
+            <div class="flex items-center mt-0.5 bg-white/25 rounded-lg px-1.5 py-0.5 border border-white/30">
+              <span class="text-xs font-bold mr-0.5">₹</span>
+              <input
+                id="advanceInput"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="0"
+                class="w-full bg-transparent text-white placeholder-amber-100 text-sm sm:text-base font-extrabold focus:outline-none text-right"
+              />
+            </div>
+          </div>
+
+          <!-- Balance -->
+          <div id="balanceCard" class="rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white p-2.5 shadow-sm">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-100">Balance</div>
+            <div id="balanceDisplay" class="text-base sm:text-lg font-extrabold mt-0.5 truncate">₹0</div>
+          </div>
+        </div>
+
+        <!-- Total in Words -->
+        <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl px-3 py-1.5 text-xs text-indigo-900 flex items-start gap-1.5">
+          <span class="font-bold text-indigo-600 shrink-0">In Words:</span>
+          <span id="totalWords" class="font-medium">Zero Rupees Only</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="no-print grid grid-cols-4 gap-1.5 pt-1">
+          <button
+            id="saveOrderBtn"
+            type="button"
+            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
+          >
+            Save
+          </button>
+          <button
+            id="whatsappBtn"
+            type="button"
+            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
+          >
+            WhatsApp
+          </button>
+          <button
+            id="printBtn"
+            type="button"
+            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
+          >
+            Print
+          </button>
+          <button
+            id="clearBtn"
+            type="button"
+            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-700 text-xs font-bold transition"
+          >
+            New / Clear
+          </button>
+        </div>
+        <div class="no-print grid grid-cols-2 gap-1.5">
+          <button
+            id="downloadImgBtn"
+            type="button"
+            class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-700 hover:to-fuchsia-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
+          >
+            Image (PNG)
+          </button>
+          <button
+            id="downloadPdfBtn"
+            type="button"
+            class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 active:scale-95 text-white text-xs font-bold shadow-sm transition"
+          >
+            PDF Format
+          </button>
+        </div>
+
+        <!-- Inline Clear Confirmation (replaces confirm()) -->
+        <div id="clearConfirmBar" class="no-print hidden items-center justify-between gap-2 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-xs">
+          <span class="font-semibold text-rose-800">Start a blank new order?</span>
+          <div class="flex gap-1.5">
+            <button id="confirmClearYes" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">Yes, Clear</button>
+            <button id="confirmClearNo" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Orders History -->
+    <div class="no-print mt-3 bg-white/90 backdrop-blur rounded-2xl shadow-md border border-indigo-100 p-3">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Saved Orders History</h2>
+        <span id="historyCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">0</span>
+      </div>
+      <div id="historyList" class="space-y-1.5 text-xs text-slate-600"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    const STORAGE_KEY = 'sri_jai_sriram_orders_v1';
+
+    const QUICK_ITEMS = [
+      { name: 'T 2.25', rate: 700, color: 'bg-rose-100 text-rose-800 border-rose-200' },
+      { name: 'T 750', rate: 770, color: 'bg-orange-100 text-orange-800 border-orange-200' },
+      { name: 'T 250', rate: 470, color: 'bg-amber-100 text-amber-800 border-amber-200' },
+      { name: 'S 2.25', rate: 700, color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      { name: 'Sprite 750', rate: 770, color: 'bg-teal-100 text-teal-800 border-teal-200' },
+      { name: 'KS 750', rate: 400, color: 'bg-sky-100 text-sky-800 border-sky-200' },
+      { name: 'TW 1L', rate: 140, color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+      { name: 'AQA', rate: 156, color: 'bg-purple-100 text-purple-800 border-purple-200' }
+    ];
+
+    const INITIAL_SAMPLE_ROWS = [
+      { item: 'T 2.25', qty: 2, rate: 700 },
+      { item: 'T 750', qty: 1, rate: 770 },
+      { item: 'T 250', qty: 3, rate: 470 },
+      { item: 'S 2.25', qty: 1, rate: 700 },
+      { item: 'Sprite 750', qty: 1, rate: 770 },
+      { item: 'KS 750', qty: 1, rate: 400 },
+      { item: 'TW 1L', qty: 5, rate: 140 },
+      { item: 'AQA', qty: 5, rate: 156 }
+    ];
+
+    const ROW_TINTS = [
+      'bg-white',
+      'bg-indigo-50/40',
+      'bg-pink-50/30',
+      'bg-teal-50/35'
+    ];
+
+    let rows = INITIAL_SAMPLE_ROWS.map((r) => ({ ...r }));
+    let toastTimer = null;
+
+    const orderDateEl = document.getElementById('orderDate');
+    const custNameEl = document.getElementById('custName');
+    const custCellEl = document.getElementById('custCell');
+    const custAltPhoneEl = document.getElementById('custAltPhone');
+    const custAddressEl = document.getElementById('custAddress');
+    const deliveryDateEl = document.getElementById('deliveryDate');
+    const deliveryTimeEl = document.getElementById('deliveryTime');
+    const itemsBodyEl = document.getElementById('itemsBody');
+    const totalQtyBadgeEl = document.getElementById('totalQtyBadge');
+    const subTotalCellEl = document.getElementById('subTotalCell');
+    const grandTotalDisplayEl = document.getElementById('grandTotalDisplay');
+    const advanceInputEl = document.getElementById('advanceInput');
+    const balanceDisplayEl = document.getElementById('balanceDisplay');
+    const balanceCardEl = document.getElementById('balanceCard');
+    const totalWordsEl = document.getElementById('totalWords');
+    const quickChipsEl = document.getElementById('quickChips');
+    const historyListEl = document.getElementById('historyList');
+    const historyCountEl = document.getElementById('historyCount');
+    const clearConfirmBarEl = document.getElementById('clearConfirmBar');
+    const toastEl = document.getElementById('toast');
+
+    function formatINR(num) {
+      const n = Math.round(Number(num) || 0);
+      return '₹' + n.toLocaleString('en-IN');
+    }
+
+    function numberToIndianWords(num) {
+      const n = Math.round(Number(num) || 0);
+      if (n === 0) return 'Zero Rupees Only';
+      if (n < 0) return 'Minus ' + numberToIndianWords(Math.abs(n));
+
+      const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+        'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+      function twoDigits(val) {
+        if (val < 20) return ones[val];
+        return tens[Math.floor(val / 10)] + (val % 10 ? ' ' + ones[val % 10] : '');
+      }
+
+      function threeDigits(val) {
+        let str = '';
+        if (val >= 100) {
+          str += ones[Math.floor(val / 100)] + ' Hundred';
+          val %= 100;
+          if (val > 0) str += ' ';
+        }
+        if (val > 0) str += twoDigits(val);
+        return str;
+      }
+
+      let rem = n;
+      const parts = [];
+      const crore = Math.floor(rem / 10000000);
+      rem %= 10000000;
+      const lakh = Math.floor(rem / 100000);
+      rem %= 100000;
+      const thousand = Math.floor(rem / 1000);
+      rem %= 1000;
+
+      if (crore > 0) parts.push(threeDigits(crore) + ' Crore');
+      if (lakh > 0) parts.push(twoDigits(lakh) + ' Lakh');
+      if (thousand > 0) parts.push(twoDigits(thousand) + ' Thousand');
+      if (rem > 0) parts.push(threeDigits(rem));
+
+      return parts.join(' ') + ' Rupees Only';
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function renderQuickChips() {
+      quickChipsEl.innerHTML = '';
+      QUICK_ITEMS.forEach((preset) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `shrink-0 px-2.5 py-1 rounded-full border text-[11px] font-bold shadow-xs active:scale-95 transition ${preset.color}`;
+        btn.textContent = `${preset.name} • ₹${preset.rate}`;
+        btn.addEventListener('click', () => {
+          const emptyIdx = rows.findIndex((r) => !r.item.trim() && !r.qty && !r.rate);
+          if (emptyIdx !== -1) {
+            rows[emptyIdx] = { item: preset.name, qty: 1, rate: preset.rate };
+          } else {
+            rows.push({ item: preset.name, qty: 1, rate: preset.rate });
+          }
+          renderRows();
+          updateTotals();
+        });
+        quickChipsEl.appendChild(btn);
+      });
+    }
+
+    function updateTotals() {
+      let totalQty = 0;
+      let totalAmt = 0;
+
+      rows.forEach((r, idx) => {
+        const q = Number(r.qty) || 0;
+        const rt = Number(r.rate) || 0;
+        const amt = q * rt;
+        totalQty += q;
+        totalAmt += amt;
+        const amtEl = document.getElementById(`rowAmt_${idx}`);
+        if (amtEl) amtEl.textContent = amt > 0 ? formatINR(amt) : '—';
+      });
+
+      const advance = Math.max(0, Number(advanceInputEl.value) || 0);
+      const balance = totalAmt - advance;
+
+      totalQtyBadgeEl.textContent = totalQty;
+      subTotalCellEl.textContent = formatINR(totalAmt);
+      grandTotalDisplayEl.textContent = formatINR(totalAmt);
+      balanceDisplayEl.textContent = formatINR(balance);
+      totalWordsEl.textContent = numberToIndianWords(totalAmt);
+
+      if (balance <= 0 && totalAmt > 0) {
+        balanceCardEl.className = 'rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white p-2.5 shadow-sm';
+      } else {
+        balanceCardEl.className = 'rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white p-2.5 shadow-sm';
+      }
+    }
+
+    function renderRows() {
+      itemsBodyEl.innerHTML = '';
+      rows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = `${ROW_TINTS[idx % ROW_TINTS.length]} hover:bg-indigo-50/70 transition-colors`;
+
+        const snoTd = document.createElement('td');
+        snoTd.className = 'py-1.5 px-1.5 text-center font-bold text-xs text-indigo-700 border-r border-indigo-100';
+        snoTd.textContent = idx + 1;
+
+        const itemTd = document.createElement('td');
+        itemTd.className = 'py-1 px-1.5 border-r border-indigo-100';
+        const itemInput = document.createElement('input');
+        itemInput.type = 'text';
+        itemInput.value = row.item;
+        itemInput.placeholder = 'Item name';
+        itemInput.className = 'w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:bg-white rounded px-1 py-0.5';
+        itemInput.addEventListener('input', (e) => {
+          rows[idx].item = e.target.value;
+        });
+        itemTd.appendChild(itemInput);
+
+        const qtyTd = document.createElement('td');
+        qtyTd.className = 'py-1 px-1 border-r border-indigo-100';
+        const qtyInput = document.createElement('input');
+        qtyInput.type = 'number';
+        qtyInput.min = '0';
+        qtyInput.step = 'any';
+        qtyInput.value = row.qty !== '' && row.qty !== null && row.qty !== undefined ? row.qty : '';
+        qtyInput.placeholder = '0';
+        qtyInput.className = 'w-full text-center bg-transparent text-xs sm:text-sm font-bold text-indigo-900 focus:outline-none focus:bg-white rounded px-1 py-0.5';
+        qtyInput.addEventListener('input', (e) => {
+          rows[idx].qty = e.target.value === '' ? '' : Number(e.target.value);
+          updateTotals();
+        });
+        qtyTd.appendChild(qtyInput);
+
+        const rateTd = document.createElement('td');
+        rateTd.className = 'py-1 px-1 border-r border-indigo-100';
+        const rateInput = document.createElement('input');
+        rateInput.type = 'number';
+        rateInput.min = '0';
+        rateInput.step = 'any';
+        rateInput.value = row.rate !== '' && row.rate !== null && row.rate !== undefined ? row.rate : '';
+        rateInput.placeholder = '0';
+        rateInput.className = 'w-full text-right bg-transparent text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:bg-white rounded px-1 py-0.5';
+        rateInput.addEventListener('input', (e) => {
+          rows[idx].rate = e.target.value === '' ? '' : Number(e.target.value);
+          updateTotals();
+        });
+        rateTd.appendChild(rateInput);
+
+        const amtTd = document.createElement('td');
+        amtTd.id = `rowAmt_${idx}`;
+        amtTd.className = 'py-1.5 px-2 text-right font-extrabold text-xs sm:text-sm text-emerald-700';
+        const amt = (Number(row.qty) || 0) * (Number(row.rate) || 0);
+        amtTd.textContent = amt > 0 ? formatINR(amt) : '—';
+
+        const delTd = document.createElement('td');
+        delTd.className = 'no-print py-1 px-1 text-center';
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.title = 'Remove row';
+        delBtn.className = 'w-5 h-5 rounded-full text-rose-400 hover:bg-rose-100 hover:text-rose-700 font-bold text-xs leading-none transition';
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', () => {
+          if (rows.length === 1) {
+            rows[0] = { item: '', qty: '', rate: '' };
+          } else {
+            rows.splice(idx, 1);
+          }
+          renderRows();
+          updateTotals();
+        });
+        delTd.appendChild(delBtn);
+
+        tr.append(snoTd, itemTd, qtyTd, rateTd, amtTd, delTd);
+        itemsBodyEl.appendChild(tr);
+      });
+    }
+
+    function getSavedOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setSavedOrders(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function renderHistory() {
+      const list = getSavedOrders();
+      historyCountEl.textContent = list.length;
+      historyListEl.innerHTML = '';
+
+      if (list.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'text-center py-3 text-slate-400 text-xs';
+        empty.textContent = 'No saved orders yet. Tap Save to store an order.';
+        historyListEl.appendChild(empty);
+        return;
+      }
+
+      list.forEach((order, idx) => {
+        const card = document.createElement('div');
+        card.className = 'flex items-center justify-between gap-2 p-2 rounded-xl bg-indigo-50/60 border border-indigo-100';
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+        const title = document.createElement('div');
+        title.className = 'font-bold text-slate-800 truncate';
+        title.textContent = `${order.name || 'Customer'} • ${formatINR(order.total)}`;
+        const sub = document.createElement('div');
+        sub.className = 'text-[11px] text-slate-500';
+        sub.textContent = `${order.date || ''} • ${order.totalQty} items • Bal ${formatINR(order.balance)}`;
+        info.append(title, sub);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex gap-1 shrink-0';
+        const loadBtn = document.createElement('button');
+        loadBtn.type = 'button';
+        loadBtn.className = 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-[11px] hover:bg-indigo-700';
+        loadBtn.textContent = 'Load';
+        loadBtn.addEventListener('click', () => {
+          orderDateEl.value = order.date || '';
+          custNameEl.value = order.name || '';
+          custCellEl.value = order.cell || '';
+          custAltPhoneEl.value = order.altPhone || '';
+          custAddressEl.value = order.address || '';
+          deliveryDateEl.value = order.deliveryDate || '';
+          deliveryTimeEl.value = order.deliveryTime || '';
+          advanceInputEl.value = order.advance || '';
+          rows = (order.rows || []).map((r) => ({ ...r }));
+          if (rows.length === 0) rows.push({ item: '', qty: '', rate: '' });
+          renderRows();
+          updateTotals();
+          showToast('Order loaded');
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[11px] hover:bg-rose-200';
+        delBtn.textContent = 'Del';
+        delBtn.addEventListener('click', () => {
+          const updated = getSavedOrders();
+          updated.splice(idx, 1);
+          setSavedOrders(updated);
+          renderHistory();
+          showToast('Order removed');
+        });
+
+        actions.append(loadBtn, delBtn);
+        card.append(info, actions);
+        historyListEl.appendChild(card);
+      });
+    }
+
+    function buildWhatsAppText() {
+      const dateStr = orderDateEl.value || '';
+      const nameStr = custNameEl.value.trim() || 'Customer';
+      const cellStr = custCellEl.value.trim();
+      const altPhoneStr = custAltPhoneEl.value.trim();
+      const addrStr = custAddressEl.value.trim();
+      const delDateStr = deliveryDateEl.value || '';
+      const delTimeStr = deliveryTimeEl.value || '';
+
+      let totalQty = 0;
+      let totalAmt = 0;
+      const lines = [
+        '*జై శ్రీరామ్ — Order Form*',
+        `Date: ${dateStr}`,
+        `పేరు: ${nameStr}`
+      ];
+      if (cellStr) lines.push(`సెల్: ${cellStr}`);
+      if (altPhoneStr) lines.push(`సెల్ 2: ${altPhoneStr}`);
+      if (addrStr) lines.push(`అడ్రస్: ${addrStr}`);
+      if (delDateStr || delTimeStr) {
+        lines.push(`Delivery: ${[delDateStr, delTimeStr].filter(Boolean).join(' ')}`);
+      }
+      lines.push('------------------------');
+
+      let sno = 1;
+      rows.forEach((r) => {
+        const q = Number(r.qty) || 0;
+        const rt = Number(r.rate) || 0;
+        if (!r.item.trim() && q === 0 && rt === 0) return;
+        const amt = q * rt;
+        totalQty += q;
+        totalAmt += amt;
+        lines.push(`${sno++}. ${r.item || 'Item'} | ${q} × ₹${rt} = *${formatINR(amt)}*`);
+      });
+
+      const adv = Math.max(0, Number(advanceInputEl.value) || 0);
+      const bal = totalAmt - adv;
+      lines.push('------------------------');
+      lines.push(`Total Qty: ${totalQty}`);
+      lines.push(`*Total: ${formatINR(totalAmt)}*`);
+      if (adv > 0) lines.push(`Advance: ${formatINR(adv)}`);
+      lines.push(`*Balance: ${formatINR(bal)}*`);
+      return lines.join('\n');
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Ignore
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('addRowBtn').addEventListener('click', () => {
+      rows.push({ item: '', qty: '', rate: '' });
+      renderRows();
+      updateTotals();
+    });
+
+    advanceInputEl.addEventListener('input', updateTotals);
+
+    document.getElementById('saveOrderBtn').addEventListener('click', () => {
+      const validRows = rows.filter((r) => r.item.trim() || Number(r.qty) > 0 || Number(r.rate) > 0);
+      if (validRows.length === 0) {
+        showToast('Add at least one item before saving');
+        return;
+      }
+      let totalQty = 0;
+      let totalAmt = 0;
+      validRows.forEach((r) => {
+        const q = Number(r.qty) || 0;
+        const rt = Number(r.rate) || 0;
+        totalQty += q;
+        totalAmt += q * rt;
+      });
+      const adv = Math.max(0, Number(advanceInputEl.value) || 0);
+      const entry = {
+        date: orderDateEl.value,
+        name: custNameEl.value.trim() || 'Customer',
+        cell: custCellEl.value.trim(),
+        altPhone: custAltPhoneEl.value.trim(),
+        address: custAddressEl.value.trim(),
+        deliveryDate: deliveryDateEl.value,
+        deliveryTime: deliveryTimeEl.value,
+        advance: adv,
+        totalQty,
+        total: totalAmt,
+        balance: totalAmt - adv,
+        rows: validRows
+      };
+      const list = getSavedOrders();
+      list.unshift(entry);
+      setSavedOrders(list.slice(0, 25));
+      renderHistory();
+      showToast('Order saved to history');
+    });
+
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
+      const text = buildWhatsAppText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => copyTextFallback(text));
+      } else {
+        copyTextFallback(text);
+      }
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Bill copied & opening WhatsApp');
+    });
+
+    function getSafeFilename(ext) {
+      const namePart = (custNameEl.value.trim() || 'order').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const datePart = (orderDateEl.value || 'bill').replace(/[^0-9-]+/g, '');
+      return `${namePart}_${datePart}.${ext}`;
+    }
+
+    function renderBillCanvas() {
+      const activeRows = rows.filter((r) => r.item.trim() || Number(r.qty) > 0 || Number(r.rate) > 0);
+      const displayRows = activeRows.length > 0 ? activeRows : [{ item: '-', qty: 0, rate: 0 }];
+
+      const W = 720;
+      const rowH = 38;
+      const headerH = 92;
+      const custH = 142;
+      const tableHeadH = 40;
+      const tableFootH = 42;
+      const summaryH = 148;
+      const H = headerH + custH + tableHeadH + displayRows.length * rowH + tableFootH + summaryH + 24;
+
+      const scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      // Background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer border
+      ctx.strokeStyle = '#c7d2fe';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(8, 8, W - 16, H - 16);
+
+      // Top gradient header
+      const grad = ctx.createLinearGradient(8, 8, W - 8, headerH);
+      grad.addColorStop(0, '#4f46e5');
+      grad.addColorStop(0.5, '#9333ea');
+      grad.addColorStop(1, '#ec4899');
+      ctx.fillStyle = grad;
+      ctx.fillRect(8, 8, W - 16, headerH - 8);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 26px "Noto Sans Telugu", Inter, sans-serif';
+      ctx.fillText('జై శ్రీరామ్', 26, 48);
+      ctx.fillStyle = '#e0e7ff';
+      ctx.font = '600 12px Inter, sans-serif';
+      ctx.fillText('ORDER FORM', 26, 72);
+
+      // Date box
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(W - 185, 22, 160, 52);
+      ctx.fillStyle = '#e0e7ff';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText('DATE', W - 172, 40);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText(orderDateEl.value || '-', W - 172, 62);
+
+      // Customer section
+      let y = headerH + 6;
+      ctx.fillStyle = '#eef2ff';
+      ctx.fillRect(10, y, W - 20, custH - 12);
+
+      ctx.fillStyle = '#4338ca';
+      ctx.font = 'bold 12px "Noto Sans Telugu", Inter, sans-serif';
+      ctx.fillText('పేరు (Name):', 24, y + 26);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 15px Inter, sans-serif';
+      ctx.fillText(custNameEl.value.trim() || '-', 122, y + 26);
+
+      ctx.fillStyle = '#be185d';
+      ctx.font = 'bold 12px "Noto Sans Telugu", Inter, sans-serif';
+      ctx.fillText('సెల్ (Cell):', 410, y + 26);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 15px Inter, sans-serif';
+      ctx.fillText(custCellEl.value.trim() || '-', 492, y + 26);
+
+      ctx.fillStyle = '#0f766e';
+      ctx.font = 'bold 12px "Noto Sans Telugu", Inter, sans-serif';
+      ctx.fillText('అడ్రస్ (Address):', 24, y + 62);
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 14px Inter, sans-serif';
+      ctx.fillText((custAddressEl.value.trim() || '-').slice(0, 32), 148, y + 62);
+
+      ctx.fillStyle = '#7e22ce';
+      ctx.font = 'bold 12px "Noto Sans Telugu", Inter, sans-serif';
+      ctx.fillText('సెల్ 2 (Alt):', 410, y + 62);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText(custAltPhoneEl.value.trim() || '-', 492, y + 62);
+
+      ctx.fillStyle = '#0369a1';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillText('Delivery Date:', 24, y + 98);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText(deliveryDateEl.value || '-', 122, y + 98);
+
+      ctx.fillStyle = '#b45309';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillText('Delivery Time:', 410, y + 98);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText(deliveryTimeEl.value || '-', 508, y + 98);
+
+      // Table Header
+      y = headerH + custH;
+      const thGrad = ctx.createLinearGradient(10, y, W - 10, y + tableHeadH);
+      thGrad.addColorStop(0, '#4338ca');
+      thGrad.addColorStop(1, '#2563eb');
+      ctx.fillStyle = thGrad;
+      ctx.fillRect(10, y, W - 20, tableHeadH);
+
+      const cols = { sno: 36, item: 90, qty: 410, rate: 530, amt: 685 };
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px "Noto Sans Telugu", Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('నెం', cols.sno, y + 25);
+      ctx.textAlign = 'left';
+      ctx.fillText('వివరము', cols.item, y + 25);
+      ctx.textAlign = 'center';
+      ctx.fillText('Qty', cols.qty, y + 25);
+      ctx.textAlign = 'right';
+      ctx.fillText('రేటు', cols.rate, y + 25);
+      ctx.fillText('మొత్తం', cols.amt, y + 25);
+
+      // Rows
+      y += tableHeadH;
+      let totalQty = 0;
+      let totalAmt = 0;
+      const rowBgs = ['#ffffff', '#f5f7ff', '#fdf2f8', '#f0fdfa'];
+
+      displayRows.forEach((r, idx) => {
+        const q = Number(r.qty) || 0;
+        const rt = Number(r.rate) || 0;
+        const amt = q * rt;
+        totalQty += q;
+        totalAmt += amt;
+
+        ctx.fillStyle = rowBgs[idx % rowBgs.length];
+        ctx.fillRect(10, y, W - 20, rowH);
+
+        ctx.strokeStyle = '#e0e7ff';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(10, y + rowH);
+        ctx.lineTo(W - 10, y + rowH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#4338ca';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(idx + 1), cols.sno, y + 24);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(String(r.item || '-').slice(0, 32), cols.item, y + 24);
+
+        ctx.fillStyle = '#312e81';
+        ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(q), cols.qty, y + 24);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 14px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(rt), cols.rate, y + 24);
+
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.fillText(formatINR(amt), cols.amt, y + 24);
+
+        y += rowH;
+      });
+
+      // Table Footer
+      ctx.fillStyle = '#eef2ff';
+      ctx.fillRect(10, y, W - 20, tableFootH);
+      ctx.fillStyle = '#1e1b4b';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Total Items', cols.item, y + 26);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(cols.qty - 22, y + 9, 44, 24);
+      ctx.fillStyle = '#451a03';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(totalQty), cols.qty, y + 26);
+
+      ctx.fillStyle = '#1e1b4b';
+      ctx.textAlign = 'right';
+      ctx.fillText(formatINR(totalAmt), cols.amt, y + 26);
+
+      // Summary Cards
+      y += tableFootH + 16;
+      const adv = Math.max(0, Number(advanceInputEl.value) || 0);
+      const bal = totalAmt - adv;
+      const cardW = (W - 60) / 3;
+
+      const cards = [
+        { label: 'TOTAL', val: formatINR(totalAmt), c1: '#10b981', c2: '#0d9488' },
+        { label: 'ADVANCE', val: formatINR(adv), c1: '#f59e0b', c2: '#ea580c' },
+        { label: 'BALANCE', val: formatINR(bal), c1: bal <= 0 && totalAmt > 0 ? '#10b981' : '#f43f5e', c2: bal <= 0 && totalAmt > 0 ? '#16a34a' : '#db2777' }
+      ];
+
+      cards.forEach((c, i) => {
+        const cx = 20 + i * (cardW + 10);
+        const cg = ctx.createLinearGradient(cx, y, cx + cardW, y + 66);
+        cg.addColorStop(0, c.c1);
+        cg.addColorStop(1, c.c2);
+        ctx.fillStyle = cg;
+        ctx.fillRect(cx, y, cardW, 66);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(c.label, cx + 14, y + 23);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 20px Inter, sans-serif';
+        ctx.fillText(c.val, cx + 14, y + 50);
+      });
+
+      // In Words
+      y += 80;
+      ctx.fillStyle = '#eef2ff';
+      ctx.fillRect(20, y, W - 40, 34);
+      ctx.fillStyle = '#4f46e5';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('In Words:', 32, y + 21);
+      ctx.fillStyle = '#1e1b4b';
+      ctx.font = '600 12px Inter, sans-serif';
+      ctx.fillText(numberToIndianWords(totalAmt), 98, y + 21);
+
+      ctx.textAlign = 'left';
+      return canvas;
+    }
+
+    document.getElementById('downloadImgBtn').addEventListener('click', () => {
+      const canvas = renderBillCanvas();
+      const link = document.createElement('a');
+      link.download = getSafeFilename('png');
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Image (PNG) downloaded');
+    });
+
+    document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+      const canvas = renderBillCanvas();
+      if (window.jspdf && window.jspdf.jsPDF) {
+        const { jsPDF } = window.jspdf;
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 10;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+        const drawW = canvas.width * ratio;
+        const drawH = canvas.height * ratio;
+        const offsetX = (pageW - drawW) / 2;
+        pdf.addImage(imgData, 'PNG', offsetX, margin, drawW, drawH);
+        pdf.save(getSafeFilename('pdf'));
+        showToast('PDF downloaded');
+      } else {
+        window.print();
+        showToast('Opening Print / Save as PDF');
+      }
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      clearConfirmBarEl.classList.remove('hidden');
+      clearConfirmBarEl.classList.add('flex');
+    });
+
+    document.getElementById('confirmClearNo').addEventListener('click', () => {
+      clearConfirmBarEl.classList.add('hidden');
+      clearConfirmBarEl.classList.remove('flex');
+    });
+
+    document.getElementById('confirmClearYes').addEventListener('click', () => {
+      custNameEl.value = '';
+      custCellEl.value = '';
+      custAltPhoneEl.value = '';
+      custAddressEl.value = '';
+      deliveryDateEl.value = '';
+      deliveryTimeEl.value = '';
+      advanceInputEl.value = '';
+      rows = [
+        { item: '', qty: '', rate: '' },
+        { item: '', qty: '', rate: '' },
+        { item: '', qty: '', rate: '' },
+        { item: '', qty: '', rate: '' }
+      ];
+      clearConfirmBarEl.classList.add('hidden');
+      clearConfirmBarEl.classList.remove('flex');
+      renderRows();
+      updateTotals();
+      showToast('Ready for new order');
+    });
+
+    // Initialize with sample from the attached bill pad
+    orderDateEl.value = '2026-12-04';
+    custNameEl.value = 'AKBAR';
+    renderQuickChips();
+    renderRows();
+    updateTotals();
+    renderHistory();
+  </script>
+</body>
+</html>
