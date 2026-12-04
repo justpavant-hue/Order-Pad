@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>జై శ్రీరామ్ — Order Form</title>
+  <title>Order Form</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,11 +62,12 @@
       <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white px-4 py-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <div class="telugu text-lg sm:text-xl font-extrabold tracking-wide drop-shadow-sm">
-              జై శ్రీరామ్
+            <div class="text-lg sm:text-xl font-extrabold tracking-wide drop-shadow-sm">
+              ORDER FORM
             </div>
-            <div class="text-[11px] font-medium text-indigo-100 uppercase tracking-wider">
-              Order Form
+            <div class="inline-flex items-center gap-1.5 mt-0.5 bg-white/20 px-2 py-0.5 rounded-full text-[11px] font-bold text-white border border-white/25">
+              <span>Order #</span>
+              <span id="orderNumberDisplay">ORD-001</span>
             </div>
           </div>
           <div class="bg-white/20 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-white/30 text-right">
@@ -158,9 +159,42 @@
       <div class="no-print px-3 py-2 bg-amber-50/70 border-b border-amber-100">
         <div class="flex items-center justify-between mb-1">
           <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider">Quick Add Item</span>
-          <span class="text-[10px] text-amber-600 font-medium">Tap to add row</span>
+          <button
+            id="toggleCustomizeBtn"
+            type="button"
+            class="px-2 py-0.5 rounded-full bg-amber-200/80 hover:bg-amber-300 text-amber-900 text-[10px] font-bold transition"
+          >
+            Customize
+          </button>
         </div>
         <div id="quickChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <!-- Quick Add Customizer -->
+        <div id="quickCustomizePanel" class="hidden mt-2 pt-2 border-t border-amber-200 space-y-2">
+          <div class="flex gap-1.5">
+            <input
+              id="customItemName"
+              type="text"
+              placeholder="Item name"
+              class="flex-1 px-2 py-1 text-xs font-semibold bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <input
+              id="customItemRate"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="Rate ₹"
+              class="w-20 px-2 py-1 text-xs font-semibold bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400 text-right"
+            />
+            <button
+              id="addCustomItemBtn"
+              type="button"
+              class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold"
+            >
+              Add
+            </button>
+          </div>
+          <div id="customItemList" class="flex flex-wrap gap-1.5"></div>
+        </div>
       </div>
 
       <!-- Order Table (5 Columns matching pad: నెం | వివరము | Qty | రేటు | మొత్తం) -->
@@ -203,8 +237,24 @@
         </table>
       </div>
 
-      <!-- Summary Section: Total | Advance | Balance -->
+      <!-- Summary Section: Auto Charges (Optional) + Total | Advance | Balance -->
       <div class="p-3 sm:p-4 bg-gradient-to-b from-slate-50 to-white border-t border-indigo-100 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 bg-violet-50 border border-violet-200 rounded-xl px-3 py-1.5">
+          <label for="autoChargesInput" class="text-xs font-bold text-violet-800">
+            Auto Charges <span class="font-medium text-violet-500">(Optional)</span>
+          </label>
+          <div class="flex items-center bg-white border border-violet-200 rounded-lg px-2 py-1 w-28">
+            <span class="text-xs font-bold text-violet-600 mr-1">₹</span>
+            <input
+              id="autoChargesInput"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="0"
+              class="w-full bg-transparent text-slate-800 text-xs sm:text-sm font-bold focus:outline-none text-right"
+            />
+          </div>
+        </div>
         <div class="grid grid-cols-3 gap-2">
           <!-- Total -->
           <div class="rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-2.5 shadow-sm">
@@ -242,20 +292,36 @@
         </div>
 
         <!-- Action Buttons -->
-        <div class="no-print grid grid-cols-4 gap-1.5 pt-1">
-          <button
-            id="saveOrderBtn"
-            type="button"
-            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
-          >
-            Save
-          </button>
+        <div class="no-print grid grid-cols-3 gap-1.5 pt-1">
           <button
             id="whatsappBtn"
             type="button"
             class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
           >
             WhatsApp
+          </button>
+          <button
+            id="waBusinessBtn"
+            type="button"
+            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
+          >
+            WA Business
+          </button>
+          <button
+            id="copyTextBtn"
+            type="button"
+            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-slate-700 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold shadow-sm transition"
+          >
+            Copy Text
+          </button>
+        </div>
+        <div class="no-print grid grid-cols-3 gap-1.5">
+          <button
+            id="saveOrderBtn"
+            type="button"
+            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
+          >
+            Save
           </button>
           <button
             id="printBtn"
@@ -314,18 +380,68 @@
   <div id="toast" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
   <script>
-    const STORAGE_KEY = 'sri_jai_sriram_orders_v1';
+    const STORAGE_KEY = 'order_form_orders_v1';
+    const QUICK_ITEMS_KEY = 'order_form_quick_items_v1';
+    const ORDER_SEQ_KEY = 'order_form_seq_v1';
 
-    const QUICK_ITEMS = [
-      { name: 'T 2.25', rate: 700, color: 'bg-rose-100 text-rose-800 border-rose-200' },
-      { name: 'T 750', rate: 770, color: 'bg-orange-100 text-orange-800 border-orange-200' },
-      { name: 'T 250', rate: 470, color: 'bg-amber-100 text-amber-800 border-amber-200' },
-      { name: 'S 2.25', rate: 700, color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-      { name: 'Sprite 750', rate: 770, color: 'bg-teal-100 text-teal-800 border-teal-200' },
-      { name: 'KS 750', rate: 400, color: 'bg-sky-100 text-sky-800 border-sky-200' },
-      { name: 'TW 1L', rate: 140, color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
-      { name: 'AQA', rate: 156, color: 'bg-purple-100 text-purple-800 border-purple-200' }
+    const CHIP_COLORS = [
+      'bg-rose-100 text-rose-800 border-rose-200',
+      'bg-orange-100 text-orange-800 border-orange-200',
+      'bg-amber-100 text-amber-800 border-amber-200',
+      'bg-emerald-100 text-emerald-800 border-emerald-200',
+      'bg-teal-100 text-teal-800 border-teal-200',
+      'bg-sky-100 text-sky-800 border-sky-200',
+      'bg-indigo-100 text-indigo-800 border-indigo-200',
+      'bg-purple-100 text-purple-800 border-purple-200'
     ];
+
+    const DEFAULT_QUICK_ITEMS = [
+      { name: 'T 2.25', rate: 700 },
+      { name: 'T 750', rate: 770 },
+      { name: 'T 250', rate: 470 },
+      { name: 'S 2.25', rate: 700 },
+      { name: 'Sprite 750', rate: 770 },
+      { name: 'KS 750', rate: 400 },
+      { name: 'TW 1L', rate: 140 },
+      { name: 'AQA', rate: 156 }
+    ];
+
+    function loadQuickItems() {
+      try {
+        const raw = localStorage.getItem(QUICK_ITEMS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_QUICK_ITEMS.map((x) => ({ ...x }));
+    }
+
+    function saveQuickItems(items) {
+      try {
+        localStorage.setItem(QUICK_ITEMS_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    let quickItems = loadQuickItems();
+
+    function getNextOrderSeq(increment = false) {
+      let seq = 1;
+      try {
+        seq = Math.max(1, parseInt(localStorage.getItem(ORDER_SEQ_KEY) || '1', 10) || 1);
+        if (increment) {
+          seq += 1;
+          localStorage.setItem(ORDER_SEQ_KEY, String(seq));
+        }
+      } catch (e) {}
+      return seq;
+    }
+
+    function formatOrderNumber(seq) {
+      return 'ORD-' + String(seq).padStart(3, '0');
+    }
+
+    let currentOrderNumber = formatOrderNumber(getNextOrderSeq(false));
 
     const INITIAL_SAMPLE_ROWS = [
       { item: 'T 2.25', qty: 2, rate: 700 },
@@ -348,6 +464,7 @@
     let rows = INITIAL_SAMPLE_ROWS.map((r) => ({ ...r }));
     let toastTimer = null;
 
+    const orderNumberDisplayEl = document.getElementById('orderNumberDisplay');
     const orderDateEl = document.getElementById('orderDate');
     const custNameEl = document.getElementById('custName');
     const custCellEl = document.getElementById('custCell');
@@ -359,11 +476,16 @@
     const totalQtyBadgeEl = document.getElementById('totalQtyBadge');
     const subTotalCellEl = document.getElementById('subTotalCell');
     const grandTotalDisplayEl = document.getElementById('grandTotalDisplay');
+    const autoChargesInputEl = document.getElementById('autoChargesInput');
     const advanceInputEl = document.getElementById('advanceInput');
     const balanceDisplayEl = document.getElementById('balanceDisplay');
     const balanceCardEl = document.getElementById('balanceCard');
     const totalWordsEl = document.getElementById('totalWords');
     const quickChipsEl = document.getElementById('quickChips');
+    const quickCustomizePanelEl = document.getElementById('quickCustomizePanel');
+    const customItemNameEl = document.getElementById('customItemName');
+    const customItemRateEl = document.getElementById('customItemRate');
+    const customItemListEl = document.getElementById('customItemList');
     const historyListEl = document.getElementById('historyList');
     const historyCountEl = document.getElementById('historyCount');
     const clearConfirmBarEl = document.getElementById('clearConfirmBar');
@@ -429,10 +551,13 @@
 
     function renderQuickChips() {
       quickChipsEl.innerHTML = '';
-      QUICK_ITEMS.forEach((preset) => {
+      customItemListEl.innerHTML = '';
+
+      quickItems.forEach((preset, idx) => {
+        const color = CHIP_COLORS[idx % CHIP_COLORS.length];
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `shrink-0 px-2.5 py-1 rounded-full border text-[11px] font-bold shadow-xs active:scale-95 transition ${preset.color}`;
+        btn.className = `shrink-0 px-2.5 py-1 rounded-full border text-[11px] font-bold shadow-xs active:scale-95 transition ${color}`;
         btn.textContent = `${preset.name} • ₹${preset.rate}`;
         btn.addEventListener('click', () => {
           const emptyIdx = rows.findIndex((r) => !r.item.trim() && !r.qty && !r.rate);
@@ -445,6 +570,22 @@
           updateTotals();
         });
         quickChipsEl.appendChild(btn);
+
+        const tag = document.createElement('div');
+        tag.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-200 text-[11px] font-semibold text-slate-700';
+        const label = document.createElement('span');
+        label.textContent = `${preset.name} (₹${preset.rate})`;
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.className = 'text-rose-500 hover:text-rose-700 font-bold ml-0.5';
+        rmBtn.textContent = '×';
+        rmBtn.addEventListener('click', () => {
+          quickItems.splice(idx, 1);
+          saveQuickItems(quickItems);
+          renderQuickChips();
+        });
+        tag.append(label, rmBtn);
+        customItemListEl.appendChild(tag);
       });
     }
 
@@ -462,16 +603,18 @@
         if (amtEl) amtEl.textContent = amt > 0 ? formatINR(amt) : '—';
       });
 
+      const autoCharges = Math.max(0, Number(autoChargesInputEl.value) || 0);
+      const grandTotal = totalAmt + autoCharges;
       const advance = Math.max(0, Number(advanceInputEl.value) || 0);
-      const balance = totalAmt - advance;
+      const balance = grandTotal - advance;
 
       totalQtyBadgeEl.textContent = totalQty;
       subTotalCellEl.textContent = formatINR(totalAmt);
-      grandTotalDisplayEl.textContent = formatINR(totalAmt);
+      grandTotalDisplayEl.textContent = formatINR(grandTotal);
       balanceDisplayEl.textContent = formatINR(balance);
-      totalWordsEl.textContent = numberToIndianWords(totalAmt);
+      totalWordsEl.textContent = numberToIndianWords(grandTotal);
 
-      if (balance <= 0 && totalAmt > 0) {
+      if (balance <= 0 && grandTotal > 0) {
         balanceCardEl.className = 'rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white p-2.5 shadow-sm';
       } else {
         balanceCardEl.className = 'rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white p-2.5 shadow-sm';
@@ -597,7 +740,7 @@
         info.className = 'min-w-0';
         const title = document.createElement('div');
         title.className = 'font-bold text-slate-800 truncate';
-        title.textContent = `${order.name || 'Customer'} • ${formatINR(order.total)}`;
+        title.textContent = `${order.orderNumber ? order.orderNumber + ' • ' : ''}${order.name || 'Customer'} • ${formatINR(order.total)}`;
         const sub = document.createElement('div');
         sub.className = 'text-[11px] text-slate-500';
         sub.textContent = `${order.date || ''} • ${order.totalQty} items • Bal ${formatINR(order.balance)}`;
@@ -610,6 +753,8 @@
         loadBtn.className = 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-[11px] hover:bg-indigo-700';
         loadBtn.textContent = 'Load';
         loadBtn.addEventListener('click', () => {
+          currentOrderNumber = order.orderNumber || currentOrderNumber;
+          orderNumberDisplayEl.textContent = currentOrderNumber;
           orderDateEl.value = order.date || '';
           custNameEl.value = order.name || '';
           custCellEl.value = order.cell || '';
@@ -617,6 +762,7 @@
           custAddressEl.value = order.address || '';
           deliveryDateEl.value = order.deliveryDate || '';
           deliveryTimeEl.value = order.deliveryTime || '';
+          autoChargesInputEl.value = order.autoCharges || '';
           advanceInputEl.value = order.advance || '';
           rows = (order.rows || []).map((r) => ({ ...r }));
           if (rows.length === 0) rows.push({ item: '', qty: '', rate: '' });
@@ -655,7 +801,7 @@
       let totalQty = 0;
       let totalAmt = 0;
       const lines = [
-        '*జై శ్రీరామ్ — Order Form*',
+        `*ORDER FORM (${currentOrderNumber})*`,
         `Date: ${dateStr}`,
         `పేరు: ${nameStr}`
       ];
@@ -678,11 +824,17 @@
         lines.push(`${sno++}. ${r.item || 'Item'} | ${q} × ₹${rt} = *${formatINR(amt)}*`);
       });
 
+      const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
+      const grandTot = totalAmt + autoChg;
       const adv = Math.max(0, Number(advanceInputEl.value) || 0);
-      const bal = totalAmt - adv;
+      const bal = grandTot - adv;
       lines.push('------------------------');
       lines.push(`Total Qty: ${totalQty}`);
-      lines.push(`*Total: ${formatINR(totalAmt)}*`);
+      if (autoChg > 0) {
+        lines.push(`Subtotal: ${formatINR(totalAmt)}`);
+        lines.push(`Auto Charges: ${formatINR(autoChg)}`);
+      }
+      lines.push(`*Total: ${formatINR(grandTot)}*`);
       if (adv > 0) lines.push(`Advance: ${formatINR(adv)}`);
       lines.push(`*Balance: ${formatINR(bal)}*`);
       return lines.join('\n');
@@ -709,6 +861,7 @@
       updateTotals();
     });
 
+    autoChargesInputEl.addEventListener('input', updateTotals);
     advanceInputEl.addEventListener('input', updateTotals);
 
     document.getElementById('saveOrderBtn').addEventListener('click', () => {
@@ -725,8 +878,11 @@
         totalQty += q;
         totalAmt += q * rt;
       });
+      const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
+      const grandTot = totalAmt + autoChg;
       const adv = Math.max(0, Number(advanceInputEl.value) || 0);
       const entry = {
+        orderNumber: currentOrderNumber,
         date: orderDateEl.value,
         name: custNameEl.value.trim() || 'Customer',
         cell: custCellEl.value.trim(),
@@ -734,10 +890,11 @@
         address: custAddressEl.value.trim(),
         deliveryDate: deliveryDateEl.value,
         deliveryTime: deliveryTimeEl.value,
+        autoCharges: autoChg,
         advance: adv,
         totalQty,
-        total: totalAmt,
-        balance: totalAmt - adv,
+        total: grandTot,
+        balance: grandTot - adv,
         rows: validRows
       };
       const list = getSavedOrders();
@@ -747,16 +904,55 @@
       showToast('Order saved to history');
     });
 
-    document.getElementById('whatsappBtn').addEventListener('click', () => {
+    function copyBillText() {
       const text = buildWhatsAppText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).catch(() => copyTextFallback(text));
       } else {
         copyTextFallback(text);
       }
+      return text;
+    }
+
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
+      const text = copyBillText();
       const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
-      showToast('Bill copied & opening WhatsApp');
+      showToast('Opening WhatsApp');
+    });
+
+    document.getElementById('waBusinessBtn').addEventListener('click', () => {
+      const text = copyBillText();
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const url = isAndroid
+        ? `intent://send?text=${encodeURIComponent(text)}#Intent;package=com.whatsapp.w4b;scheme=whatsapp;end`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('Copied & opening WhatsApp Business');
+    });
+
+    document.getElementById('copyTextBtn').addEventListener('click', () => {
+      copyBillText();
+      showToast('Order text copied!');
+    });
+
+    document.getElementById('toggleCustomizeBtn').addEventListener('click', () => {
+      quickCustomizePanelEl.classList.toggle('hidden');
+    });
+
+    document.getElementById('addCustomItemBtn').addEventListener('click', () => {
+      const name = customItemNameEl.value.trim();
+      const rate = Number(customItemRateEl.value) || 0;
+      if (!name) {
+        showToast('Enter item name');
+        return;
+      }
+      quickItems.push({ name, rate });
+      saveQuickItems(quickItems);
+      customItemNameEl.value = '';
+      customItemRateEl.value = '';
+      renderQuickChips();
+      showToast('Quick item added');
     });
 
     function getSafeFilename(ext) {
@@ -775,7 +971,8 @@
       const custH = 142;
       const tableHeadH = 40;
       const tableFootH = 42;
-      const summaryH = 148;
+      const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
+      const summaryH = autoChg > 0 ? 182 : 148;
       const H = headerH + custH + tableHeadH + displayRows.length * rowH + tableFootH + summaryH + 24;
 
       const scale = 2;
@@ -803,11 +1000,11 @@
       ctx.fillRect(8, 8, W - 16, headerH - 8);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 26px "Noto Sans Telugu", Inter, sans-serif';
-      ctx.fillText('జై శ్రీరామ్', 26, 48);
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText('ORDER FORM', 26, 46);
       ctx.fillStyle = '#e0e7ff';
-      ctx.font = '600 12px Inter, sans-serif';
-      ctx.fillText('ORDER FORM', 26, 72);
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText(`Order # ${currentOrderNumber}`, 26, 70);
 
       // Date box
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
@@ -956,15 +1153,27 @@
       ctx.fillText(formatINR(totalAmt), cols.amt, y + 26);
 
       // Summary Cards
-      y += tableFootH + 16;
+      y += tableFootH + 14;
+      if (autoChg > 0) {
+        ctx.fillStyle = '#f5f3ff';
+        ctx.fillRect(20, y, W - 40, 28);
+        ctx.fillStyle = '#5b21b6';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Auto Charges (Optional):', 32, y + 18);
+        ctx.textAlign = 'right';
+        ctx.fillText(formatINR(autoChg), W - 32, y + 18);
+        y += 36;
+      }
+      const grandTot = totalAmt + autoChg;
       const adv = Math.max(0, Number(advanceInputEl.value) || 0);
-      const bal = totalAmt - adv;
+      const bal = grandTot - adv;
       const cardW = (W - 60) / 3;
 
       const cards = [
-        { label: 'TOTAL', val: formatINR(totalAmt), c1: '#10b981', c2: '#0d9488' },
+        { label: 'TOTAL', val: formatINR(grandTot), c1: '#10b981', c2: '#0d9488' },
         { label: 'ADVANCE', val: formatINR(adv), c1: '#f59e0b', c2: '#ea580c' },
-        { label: 'BALANCE', val: formatINR(bal), c1: bal <= 0 && totalAmt > 0 ? '#10b981' : '#f43f5e', c2: bal <= 0 && totalAmt > 0 ? '#16a34a' : '#db2777' }
+        { label: 'BALANCE', val: formatINR(bal), c1: bal <= 0 && grandTot > 0 ? '#10b981' : '#f43f5e', c2: bal <= 0 && grandTot > 0 ? '#16a34a' : '#db2777' }
       ];
 
       cards.forEach((c, i) => {
@@ -995,7 +1204,7 @@
       ctx.fillText('In Words:', 32, y + 21);
       ctx.fillStyle = '#1e1b4b';
       ctx.font = '600 12px Inter, sans-serif';
-      ctx.fillText(numberToIndianWords(totalAmt), 98, y + 21);
+      ctx.fillText(numberToIndianWords(grandTot), 98, y + 21);
 
       ctx.textAlign = 'left';
       return canvas;
@@ -1049,12 +1258,15 @@
     });
 
     document.getElementById('confirmClearYes').addEventListener('click', () => {
+      currentOrderNumber = formatOrderNumber(getNextOrderSeq(true));
+      orderNumberDisplayEl.textContent = currentOrderNumber;
       custNameEl.value = '';
       custCellEl.value = '';
       custAltPhoneEl.value = '';
       custAddressEl.value = '';
       deliveryDateEl.value = '';
       deliveryTimeEl.value = '';
+      autoChargesInputEl.value = '';
       advanceInputEl.value = '';
       rows = [
         { item: '', qty: '', rate: '' },
@@ -1070,6 +1282,7 @@
     });
 
     // Initialize with sample from the attached bill pad
+    orderNumberDisplayEl.textContent = currentOrderNumber;
     orderDateEl.value = '2026-12-04';
     custNameEl.value = 'AKBAR';
     renderQuickChips();
