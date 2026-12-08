@@ -4,396 +4,896 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Order Form</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+      font-family: 'Noto Sans Telugu', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 50%, #ecfeff 100%);
       min-height: 100vh;
+      padding: 10px;
+      color: #1e293b;
+      line-height: 1.4;
     }
-    .telugu {
-      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
     }
+
+    .print-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(49, 46, 129, 0.12);
+      border: 1px solid #e0e7ff;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(90deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .order-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .date-box {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 5px 10px;
+      text-align: right;
+    }
+
+    .date-box label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #e0e7ff;
+    }
+
+    .date-box input {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Customer Section */
+    .cust-section {
+      padding: 12px 14px;
+      background: linear-gradient(180deg, rgba(238, 242, 255, 0.7) 0%, #ffffff 100%);
+      border-bottom: 1px solid #e0e7ff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .grid-2-uneven {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 8px;
+    }
+
+    .grid-2-even {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .field-label span {
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .lbl-indigo { color: #4338ca; }
+    .lbl-pink { color: #be185d; }
+    .lbl-teal { color: #0f766e; }
+    .lbl-purple { color: #7e22ce; }
+    .lbl-sky { color: #0369a1; }
+    .lbl-amber { color: #b45309; }
+
+    .field-input {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+
+    .inp-pink { border-color: #fbcfe8; }
+    .inp-pink:focus { border-color: #ec4899; box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.2); }
+    .inp-teal { border-color: #99f6e4; }
+    .inp-teal:focus { border-color: #14b8a6; box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2); }
+    .inp-purple { border-color: #e9d5ff; }
+    .inp-purple:focus { border-color: #a855f7; box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2); }
+    .inp-sky { border-color: #bae6fd; }
+    .inp-sky:focus { border-color: #0ea5e9; box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2); }
+    .inp-amber { border-color: #fde68a; }
+    .inp-amber:focus { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2); }
+
+    /* Quick Add */
+    .quick-section {
+      padding: 8px 12px;
+      background: rgba(255, 251, 235, 0.85);
+      border-bottom: 1px solid #fde68a;
+    }
+
+    .quick-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .quick-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-customize {
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: none;
+      background: #fde68a;
+      color: #78350f;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-customize:hover { background: #fcd34d; }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .quick-chips::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .chip-btn:active { transform: scale(0.95); }
+
+    .chip-c0 { background: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+    .chip-c1 { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .chip-c2 { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .chip-c3 { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+    .chip-c4 { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
+    .chip-c5 { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .chip-c6 { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+    .chip-c7 { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+
+    .customize-panel {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #fde68a;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .customize-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .customize-row input[type="text"] { flex: 1; min-width: 0; }
+    .customize-row input[type="number"] { width: 76px; text-align: right; }
+
+    .btn-add-custom {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: none;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .custom-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .custom-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .custom-tag button {
+      border: none;
+      background: none;
+      color: #e11d48;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead tr {
+      background: linear-gradient(90deg, #4338ca 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    th {
+      padding: 8px 6px;
+      font-weight: 700;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    th:last-child, th:nth-last-child(2) { border-right: none; }
+
+    .col-sno { width: 34px; text-align: center; }
+    .col-item { text-align: left; }
+    .col-qty { width: 54px; text-align: center; }
+    .col-rate { width: 64px; text-align: right; }
+    .col-amt { width: 78px; text-align: right; }
+    .col-del { width: 26px; }
+
+    tbody tr { border-bottom: 1px solid #e0e7ff; }
+    .row-t0 { background: #ffffff; }
+    .row-t1 { background: rgba(238, 242, 255, 0.45); }
+    .row-t2 { background: rgba(253, 242, 248, 0.35); }
+    .row-t3 { background: rgba(240, 253, 250, 0.45); }
+
+    td {
+      padding: 5px 5px;
+      border-right: 1px solid #e0e7ff;
+    }
+
+    td:last-child, td:nth-last-child(2) { border-right: none; }
+
+    .td-sno {
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+      color: #4338ca;
+    }
+
+    .td-amt {
+      text-align: right;
+      font-weight: 800;
+      color: #047857;
+      padding-right: 8px;
+    }
+
+    .cell-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 4px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #1e293b;
+      outline: none;
+    }
+
+    .cell-input:focus { background: #ffffff; box-shadow: 0 0 0 1.5px #818cf8; }
+    .inp-item { font-weight: 600; }
+    .inp-qty { text-align: center; font-weight: 700; color: #312e81; }
+    .inp-rate { text-align: right; font-weight: 600; color: #475569; }
+
+    .btn-del-row {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #fb7185;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-del-row:hover { background: #ffe4e6; color: #be123c; }
+
+    tfoot tr {
+      background: #eef2ff;
+      border-top: 2px solid #c7d2fe;
+      font-weight: 700;
+    }
+
+    .foot-item-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .btn-add-row {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: none;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add-row:hover { background: #4338ca; }
+
+    .qty-badge {
+      display: inline-block;
+      min-width: 28px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fbbf24;
+      color: #451a03;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    /* Summary Section */
+    .summary-section {
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-top: 1px solid #e0e7ff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .auto-charges-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 6px 12px;
+    }
+
+    .auto-charges-bar label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5b21b6;
+    }
+
+    .auto-charges-bar label span {
+      font-weight: 500;
+      color: #8b5cf6;
+    }
+
+    .currency-box {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 4px 8px;
+      width: 110px;
+    }
+
+    .currency-box span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c3aed;
+      margin-right: 4px;
+    }
+
+    .currency-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      outline: none;
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sum-card {
+      border-radius: 12px;
+      padding: 9px 10px;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-total { background: linear-gradient(135deg, #10b981 0%, #0d9488 100%); }
+    .card-adv { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
+    .card-bal-due { background: linear-gradient(135deg, #f43f5e 0%, #db2777 100%); }
+    .card-bal-paid { background: linear-gradient(135deg, #10b981 0%, #16a34a 100%); }
+
+    .sum-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+
+    .sum-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .adv-input-wrap {
+      display: flex;
+      align-items: center;
+      margin-top: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 7px;
+      padding: 2px 6px;
+    }
+
+    .adv-input-wrap span { font-size: 12px; font-weight: 700; margin-right: 3px; }
+    .adv-input-wrap input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: right;
+      outline: none;
+    }
+    .adv-input-wrap input::placeholder { color: rgba(255, 255, 255, 0.75); }
+
+    .words-box {
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #1e1b4b;
+      display: flex;
+      gap: 6px;
+    }
+
+    .words-box strong { color: #4f46e5; flex-shrink: 0; }
+
+    /* Action Buttons */
+    .btn-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .act-btn {
+      padding: 9px 8px;
+      border: none;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .act-btn:active { transform: scale(0.96); }
+    .btn-wa { background: #059669; }
+    .btn-wab { background: #0d9488; }
+    .btn-copy { background: #334155; }
+    .btn-save { background: #4f46e5; }
+    .btn-print { background: #0284c7; }
+    .btn-clear { background: #ffe4e6; color: #be123c; }
+    .btn-img { background: linear-gradient(90deg, #9333ea 0%, #c026d3 100%); }
+    .btn-pdf { background: linear-gradient(90deg, #e11d48 0%, #f97316 100%); }
+
+    .confirm-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9f1239;
+    }
+
+    .confirm-bar button {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-yes { background: #e11d48; color: #fff; border: none; }
+    .btn-no { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+
+    /* History Card */
+    .history-card {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 16px;
+      border: 1px solid #e0e7ff;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(49, 46, 129, 0.06);
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .history-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #3730a3;
+    }
+
+    .history-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(238, 242, 255, 0.65);
+      border: 1px solid #e0e7ff;
+    }
+
+    .history-title { font-weight: 700; color: #1e293b; }
+    .history-sub { font-size: 11px; color: #64748b; }
+    .history-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+    .btn-load {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: none;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del-hist {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: none;
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; }
+
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    input[type="number"] { -moz-appearance: textfield; }
+
     @media print {
-      body {
-        background: #ffffff !important;
-        padding: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-card {
-        box-shadow: none !important;
-        border: 1.5px solid #312e81 !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-      }
-      input {
-        border-color: transparent !important;
-        background: transparent !important;
-      }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .print-card { box-shadow: none !important; border: 1.5px solid #312e81 !important; max-width: 100% !important; }
+      .field-input, .cell-input { border-color: transparent !important; background: transparent !important; }
     }
   </style>
 </head>
-<body class="p-2 sm:p-4 text-slate-800">
-  <div class="max-w-lg mx-auto">
-    <!-- Main Order Pad Card -->
-    <div class="print-card bg-white rounded-2xl shadow-xl border border-indigo-100 overflow-hidden">
+<body>
+  <div class="container">
+    <div class="print-card">
       <!-- Top Header -->
-      <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white px-4 py-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-lg sm:text-xl font-extrabold tracking-wide drop-shadow-sm">
-              ORDER FORM
-            </div>
-            <div class="inline-flex items-center gap-1.5 mt-0.5 bg-white/20 px-2 py-0.5 rounded-full text-[11px] font-bold text-white border border-white/25">
-              <span>Order #</span>
-              <span id="orderNumberDisplay">ORD-001</span>
-            </div>
+      <div class="app-header">
+        <div>
+          <div class="app-title">ORDER FORM</div>
+          <div class="order-badge">
+            <span>Order #</span>
+            <span id="orderNumberDisplay">ORD-001</span>
           </div>
-          <div class="bg-white/20 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-white/30 text-right">
-            <label for="orderDate" class="block text-[10px] font-semibold uppercase tracking-wider text-indigo-100">Date</label>
-            <input
-              id="orderDate"
-              type="date"
-              class="bg-transparent text-white text-xs sm:text-sm font-bold focus:outline-none cursor-pointer"
-            />
-          </div>
+        </div>
+        <div class="date-box">
+          <label for="orderDate">Date</label>
+          <input id="orderDate" type="date" />
         </div>
       </div>
 
       <!-- Customer Info Section -->
-      <div class="p-3 sm:p-4 bg-gradient-to-b from-indigo-50/70 to-white border-b border-indigo-100 space-y-2.5">
-        <div class="grid grid-cols-12 gap-2">
-          <div class="col-span-7">
-            <label for="custName" class="telugu block text-[11px] font-bold text-indigo-700 mb-0.5">
-              పేరు <span class="font-sans font-medium text-slate-400">(Name)</span>
-            </label>
-            <input
-              id="custName"
-              type="text"
-              placeholder="Customer Name"
-              class="w-full px-2.5 py-1.5 text-sm font-semibold text-slate-800 bg-white border border-indigo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
-            />
+      <div class="cust-section">
+        <div class="grid-2-uneven">
+          <div>
+            <label for="custName" class="field-label lbl-indigo">పేరు <span>(Name)</span></label>
+            <input id="custName" type="text" placeholder="Customer Name" class="field-input" />
           </div>
-          <div class="col-span-5">
-            <label for="custCell" class="telugu block text-[11px] font-bold text-pink-700 mb-0.5">
-              సెల్ <span class="font-sans font-medium text-slate-400">(Cell)</span>
-            </label>
-            <input
-              id="custCell"
-              type="tel"
-              placeholder="Phone No."
-              class="w-full px-2.5 py-1.5 text-sm font-semibold text-slate-800 bg-white border border-pink-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400"
-            />
+          <div>
+            <label for="custCell" class="field-label lbl-pink">సెల్ <span>(Cell)</span></label>
+            <input id="custCell" type="tel" placeholder="Phone No." class="field-input inp-pink" />
           </div>
         </div>
-        <div class="grid grid-cols-12 gap-2">
-          <div class="col-span-7">
-            <label for="custAddress" class="telugu block text-[11px] font-bold text-teal-700 mb-0.5">
-              అడ్రస్ <span class="font-sans font-medium text-slate-400">(Address)</span>
-            </label>
-            <input
-              id="custAddress"
-              type="text"
-              placeholder="Shop / Village / Address"
-              class="w-full px-2.5 py-1.5 text-sm font-medium text-slate-800 bg-white border border-teal-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-400"
-            />
+        <div class="grid-2-uneven">
+          <div>
+            <label for="custAddress" class="field-label lbl-teal">అడ్రస్ <span>(Address)</span></label>
+            <input id="custAddress" type="text" placeholder="Shop / Village / Address" class="field-input inp-teal" />
           </div>
-          <div class="col-span-5">
-            <label for="custAltPhone" class="telugu block text-[11px] font-bold text-purple-700 mb-0.5">
-              సెల్ 2 <span class="font-sans font-medium text-slate-400">(Alt Phone)</span>
-            </label>
-            <input
-              id="custAltPhone"
-              type="tel"
-              placeholder="Alt Phone No."
-              class="w-full px-2.5 py-1.5 text-sm font-semibold text-slate-800 bg-white border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
-            />
+          <div>
+            <label for="custAltPhone" class="field-label lbl-purple">సెల్ 2 <span>(Alt Phone)</span></label>
+            <input id="custAltPhone" type="tel" placeholder="Alt Phone No." class="field-input inp-purple" />
           </div>
         </div>
-        <div class="grid grid-cols-12 gap-2">
-          <div class="col-span-6">
-            <label for="deliveryDate" class="block text-[11px] font-bold text-sky-700 mb-0.5">
-              Delivery Date
-            </label>
-            <input
-              id="deliveryDate"
-              type="date"
-              class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white border border-sky-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400"
-            />
+        <div class="grid-2-even">
+          <div>
+            <label for="deliveryDate" class="field-label lbl-sky">Delivery Date</label>
+            <input id="deliveryDate" type="text" placeholder="DD/MM/YYYY" class="field-input inp-sky" />
           </div>
-          <div class="col-span-6">
-            <label for="deliveryTime" class="block text-[11px] font-bold text-amber-700 mb-0.5">
-              Delivery Time
-            </label>
-            <input
-              id="deliveryTime"
-              type="time"
-              class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white border border-amber-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
+          <div>
+            <label for="deliveryTime" class="field-label lbl-amber">Delivery Time</label>
+            <input id="deliveryTime" type="text" placeholder="e.g. 10:30 AM" class="field-input inp-amber" />
           </div>
         </div>
       </div>
 
       <!-- Quick-Tap Item Chips -->
-      <div class="no-print px-3 py-2 bg-amber-50/70 border-b border-amber-100">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider">Quick Add Item</span>
-          <button
-            id="toggleCustomizeBtn"
-            type="button"
-            class="px-2 py-0.5 rounded-full bg-amber-200/80 hover:bg-amber-300 text-amber-900 text-[10px] font-bold transition"
-          >
-            Customize
-          </button>
+      <div class="no-print quick-section">
+        <div class="quick-header">
+          <span class="quick-title">Quick Add Item</span>
+          <button id="toggleCustomizeBtn" type="button" class="btn-customize">Customize</button>
         </div>
-        <div id="quickChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-        <!-- Quick Add Customizer -->
-        <div id="quickCustomizePanel" class="hidden mt-2 pt-2 border-t border-amber-200 space-y-2">
-          <div class="flex gap-1.5">
-            <input
-              id="customItemName"
-              type="text"
-              placeholder="Item name"
-              class="flex-1 px-2 py-1 text-xs font-semibold bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
-            <input
-              id="customItemRate"
-              type="number"
-              min="0"
-              step="1"
-              placeholder="Rate ₹"
-              class="w-20 px-2 py-1 text-xs font-semibold bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400 text-right"
-            />
-            <button
-              id="addCustomItemBtn"
-              type="button"
-              class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold"
-            >
-              Add
-            </button>
+        <div id="quickChips" class="quick-chips"></div>
+        <div id="quickCustomizePanel" class="customize-panel hidden">
+          <div class="customize-row">
+            <input id="customItemName" type="text" placeholder="Item name" class="field-input inp-amber" />
+            <input id="customItemRate" type="number" min="0" step="1" placeholder="Rate ₹" class="field-input inp-amber" />
+            <button id="addCustomItemBtn" type="button" class="btn-add-custom">Add</button>
           </div>
-          <div id="customItemList" class="flex flex-wrap gap-1.5"></div>
+          <div id="customItemList" class="custom-list"></div>
         </div>
       </div>
 
       <!-- Order Table (5 Columns matching pad: నెం | వివరము | Qty | రేటు | మొత్తం) -->
-      <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-sm">
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr class="bg-gradient-to-r from-indigo-700 to-blue-600 text-white text-xs">
-              <th class="telugu py-2 px-1.5 text-center font-bold w-9 border-r border-indigo-500/40">నెం</th>
-              <th class="telugu py-2 px-2 text-left font-bold border-r border-indigo-500/40">వివరము</th>
-              <th class="py-2 px-1.5 text-center font-bold w-14 border-r border-indigo-500/40">Qty</th>
-              <th class="telugu py-2 px-1.5 text-right font-bold w-16 border-r border-indigo-500/40">రేటు</th>
-              <th class="telugu py-2 px-2 text-right font-bold w-20">మొత్తం</th>
-              <th class="no-print w-7"></th>
+            <tr>
+              <th class="col-sno">నెం</th>
+              <th class="col-item">వివరము</th>
+              <th class="col-qty">Qty</th>
+              <th class="col-rate">రేటు</th>
+              <th class="col-amt">మొత్తం</th>
+              <th class="no-print col-del"></th>
             </tr>
           </thead>
-          <tbody id="itemsBody" class="divide-y divide-indigo-100"></tbody>
+          <tbody id="itemsBody"></tbody>
           <tfoot>
-            <tr class="bg-indigo-50/90 border-t-2 border-indigo-200 font-bold text-xs sm:text-sm">
-              <td class="py-2 px-1.5 text-center text-indigo-400">#</td>
-              <td class="py-2 px-2 text-indigo-900 flex items-center justify-between gap-1">
-                <span>Total Items</span>
-                <button
-                  id="addRowBtn"
-                  type="button"
-                  class="no-print inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold shadow-sm transition"
-                >
-                  + Row
-                </button>
+            <tr>
+              <td class="td-sno">#</td>
+              <td>
+                <div class="foot-item-cell">
+                  <span>Total Items</span>
+                  <button id="addRowBtn" type="button" class="no-print btn-add-row">+ Row</button>
+                </div>
               </td>
-              <td class="py-2 px-1.5 text-center">
-                <span id="totalQtyBadge" class="inline-block min-w-[28px] px-1.5 py-0.5 rounded-full bg-amber-400 text-amber-950 font-extrabold text-xs shadow-sm">
-                  0
-                </span>
+              <td style="text-align: center;">
+                <span id="totalQtyBadge" class="qty-badge">0</span>
               </td>
-              <td class="py-2 px-1.5 text-right text-slate-400 text-xs">Sub</td>
-              <td id="subTotalCell" class="py-2 px-2 text-right font-extrabold text-indigo-900">₹0</td>
+              <td style="text-align: right; color: #64748b; font-size: 11px;">Sub</td>
+              <td id="subTotalCell" style="text-align: right; color: #1e1b4b; padding-right: 8px;">₹0</td>
               <td class="no-print"></td>
             </tr>
           </tfoot>
         </table>
       </div>
 
-      <!-- Summary Section: Auto Charges (Optional) + Total | Advance | Balance -->
-      <div class="p-3 sm:p-4 bg-gradient-to-b from-slate-50 to-white border-t border-indigo-100 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 bg-violet-50 border border-violet-200 rounded-xl px-3 py-1.5">
-          <label for="autoChargesInput" class="text-xs font-bold text-violet-800">
-            Auto Charges <span class="font-medium text-violet-500">(Optional)</span>
-          </label>
-          <div class="flex items-center bg-white border border-violet-200 rounded-lg px-2 py-1 w-28">
-            <span class="text-xs font-bold text-violet-600 mr-1">₹</span>
-            <input
-              id="autoChargesInput"
-              type="number"
-              min="0"
-              step="1"
-              placeholder="0"
-              class="w-full bg-transparent text-slate-800 text-xs sm:text-sm font-bold focus:outline-none text-right"
-            />
+      <!-- Summary Section -->
+      <div class="summary-section">
+        <div class="auto-charges-bar">
+          <label for="autoChargesInput">Auto Charges <span>(Optional)</span></label>
+          <div class="currency-box">
+            <span>₹</span>
+            <input id="autoChargesInput" type="number" min="0" step="1" placeholder="0" />
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-2">
-          <!-- Total -->
-          <div class="rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-2.5 shadow-sm">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Total</div>
-            <div id="grandTotalDisplay" class="text-base sm:text-lg font-extrabold mt-0.5 truncate">₹0</div>
-          </div>
 
-          <!-- Advance -->
-          <div class="rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white p-2.5 shadow-sm">
-            <label for="advanceInput" class="block text-[11px] font-bold uppercase tracking-wider text-amber-50">Advance</label>
-            <div class="flex items-center mt-0.5 bg-white/25 rounded-lg px-1.5 py-0.5 border border-white/30">
-              <span class="text-xs font-bold mr-0.5">₹</span>
-              <input
-                id="advanceInput"
-                type="number"
-                min="0"
-                step="1"
-                placeholder="0"
-                class="w-full bg-transparent text-white placeholder-amber-100 text-sm sm:text-base font-extrabold focus:outline-none text-right"
-              />
+        <div class="summary-cards">
+          <div class="sum-card card-total">
+            <div class="sum-label">Total</div>
+            <div id="grandTotalDisplay" class="sum-val">₹0</div>
+          </div>
+          <div class="sum-card card-adv">
+            <label for="advanceInput" class="sum-label">Advance</label>
+            <div class="adv-input-wrap">
+              <span>₹</span>
+              <input id="advanceInput" type="number" min="0" step="1" placeholder="0" />
             </div>
           </div>
-
-          <!-- Balance -->
-          <div id="balanceCard" class="rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white p-2.5 shadow-sm">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-100">Balance</div>
-            <div id="balanceDisplay" class="text-base sm:text-lg font-extrabold mt-0.5 truncate">₹0</div>
+          <div id="balanceCard" class="sum-card card-bal-due">
+            <div class="sum-label">Balance</div>
+            <div id="balanceDisplay" class="sum-val">₹0</div>
           </div>
         </div>
 
-        <!-- Total in Words -->
-        <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl px-3 py-1.5 text-xs text-indigo-900 flex items-start gap-1.5">
-          <span class="font-bold text-indigo-600 shrink-0">In Words:</span>
-          <span id="totalWords" class="font-medium">Zero Rupees Only</span>
+        <div class="words-box">
+          <strong>In Words:</strong>
+          <span id="totalWords">Zero Rupees Only</span>
         </div>
 
         <!-- Action Buttons -->
-        <div class="no-print grid grid-cols-3 gap-1.5 pt-1">
-          <button
-            id="whatsappBtn"
-            type="button"
-            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
-          >
-            WhatsApp
-          </button>
-          <button
-            id="waBusinessBtn"
-            type="button"
-            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
-          >
-            WA Business
-          </button>
-          <button
-            id="copyTextBtn"
-            type="button"
-            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-slate-700 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold shadow-sm transition"
-          >
-            Copy Text
-          </button>
+        <div class="no-print btn-grid-3">
+          <button id="whatsappBtn" type="button" class="act-btn btn-wa">WhatsApp</button>
+          <button id="waBusinessBtn" type="button" class="act-btn btn-wab">WA Business</button>
+          <button id="copyTextBtn" type="button" class="act-btn btn-copy">Copy Text</button>
         </div>
-        <div class="no-print grid grid-cols-3 gap-1.5">
-          <button
-            id="saveOrderBtn"
-            type="button"
-            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
-          >
-            Save
-          </button>
-          <button
-            id="printBtn"
-            type="button"
-            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
-          >
-            Print
-          </button>
-          <button
-            id="clearBtn"
-            type="button"
-            class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-700 text-xs font-bold transition"
-          >
-            New / Clear
-          </button>
+        <div class="no-print btn-grid-3">
+          <button id="saveOrderBtn" type="button" class="act-btn btn-save">Save</button>
+          <button id="printBtn" type="button" class="act-btn btn-print">Print</button>
+          <button id="clearBtn" type="button" class="act-btn btn-clear">New / Clear</button>
         </div>
-        <div class="no-print grid grid-cols-2 gap-1.5">
-          <button
-            id="downloadImgBtn"
-            type="button"
-            class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-700 hover:to-fuchsia-700 active:scale-95 text-white text-xs font-bold shadow-sm transition"
-          >
-            Image (PNG)
-          </button>
-          <button
-            id="downloadPdfBtn"
-            type="button"
-            class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 active:scale-95 text-white text-xs font-bold shadow-sm transition"
-          >
-            PDF Format
-          </button>
+        <div class="no-print btn-grid-2">
+          <button id="downloadImgBtn" type="button" class="act-btn btn-img">Image (PNG)</button>
+          <button id="downloadPdfBtn" type="button" class="act-btn btn-pdf">PDF Format</button>
         </div>
 
-        <!-- Inline Clear Confirmation (replaces confirm()) -->
-        <div id="clearConfirmBar" class="no-print hidden items-center justify-between gap-2 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-xs">
-          <span class="font-semibold text-rose-800">Start a blank new order?</span>
-          <div class="flex gap-1.5">
-            <button id="confirmClearYes" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">Yes, Clear</button>
-            <button id="confirmClearNo" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold">Cancel</button>
+        <div id="clearConfirmBar" class="no-print confirm-bar hidden">
+          <span>Start a blank new order?</span>
+          <div style="display: flex; gap: 6px;">
+            <button id="confirmClearYes" type="button" class="btn-yes">Yes, Clear</button>
+            <button id="confirmClearNo" type="button" class="btn-no">Cancel</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Saved Orders History -->
-    <div class="no-print mt-3 bg-white/90 backdrop-blur rounded-2xl shadow-md border border-indigo-100 p-3">
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Saved Orders History</h2>
-        <span id="historyCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">0</span>
+    <div class="no-print history-card">
+      <div class="history-head">
+        <h2>Saved Orders History (Auto-Saved)</h2>
+        <span id="historyCount" class="history-badge">0</span>
       </div>
-      <div id="historyList" class="space-y-1.5 text-xs text-slate-600"></div>
+      <div id="historyList" class="history-list"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+  <div id="toast" class="no-print toast"></div>
 
   <script>
     const STORAGE_KEY = 'order_form_orders_v1';
     const QUICK_ITEMS_KEY = 'order_form_quick_items_v1';
     const ORDER_SEQ_KEY = 'order_form_seq_v1';
-
-    const CHIP_COLORS = [
-      'bg-rose-100 text-rose-800 border-rose-200',
-      'bg-orange-100 text-orange-800 border-orange-200',
-      'bg-amber-100 text-amber-800 border-amber-200',
-      'bg-emerald-100 text-emerald-800 border-emerald-200',
-      'bg-teal-100 text-teal-800 border-teal-200',
-      'bg-sky-100 text-sky-800 border-sky-200',
-      'bg-indigo-100 text-indigo-800 border-indigo-200',
-      'bg-purple-100 text-purple-800 border-purple-200'
-    ];
 
     const DEFAULT_QUICK_ITEMS = [
       { name: 'T 2.25', rate: 700 },
@@ -405,6 +905,14 @@
       { name: 'TW 1L', rate: 140 },
       { name: 'AQA', rate: 156 }
     ];
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     function loadQuickItems() {
       try {
@@ -423,8 +931,6 @@
       } catch (e) {}
     }
 
-    let quickItems = loadQuickItems();
-
     function getNextOrderSeq(increment = false) {
       let seq = 1;
       try {
@@ -441,28 +947,16 @@
       return 'ORD-' + String(seq).padStart(3, '0');
     }
 
+    let quickItems = loadQuickItems();
     let currentOrderNumber = formatOrderNumber(getNextOrderSeq(false));
-
-    const INITIAL_SAMPLE_ROWS = [
-      { item: 'T 2.25', qty: 2, rate: 700 },
-      { item: 'T 750', qty: 1, rate: 770 },
-      { item: 'T 250', qty: 3, rate: 470 },
-      { item: 'S 2.25', qty: 1, rate: 700 },
-      { item: 'Sprite 750', qty: 1, rate: 770 },
-      { item: 'KS 750', qty: 1, rate: 400 },
-      { item: 'TW 1L', qty: 5, rate: 140 },
-      { item: 'AQA', qty: 5, rate: 156 }
+    let rows = [
+      { item: '', qty: '', rate: '' },
+      { item: '', qty: '', rate: '' },
+      { item: '', qty: '', rate: '' },
+      { item: '', qty: '', rate: '' }
     ];
-
-    const ROW_TINTS = [
-      'bg-white',
-      'bg-indigo-50/40',
-      'bg-pink-50/30',
-      'bg-teal-50/35'
-    ];
-
-    let rows = INITIAL_SAMPLE_ROWS.map((r) => ({ ...r }));
     let toastTimer = null;
+    let autoSaveTimer = null;
 
     const orderNumberDisplayEl = document.getElementById('orderNumberDisplay');
     const orderDateEl = document.getElementById('orderDate');
@@ -475,8 +969,8 @@
     const itemsBodyEl = document.getElementById('itemsBody');
     const totalQtyBadgeEl = document.getElementById('totalQtyBadge');
     const subTotalCellEl = document.getElementById('subTotalCell');
-    const grandTotalDisplayEl = document.getElementById('grandTotalDisplay');
     const autoChargesInputEl = document.getElementById('autoChargesInput');
+    const grandTotalDisplayEl = document.getElementById('grandTotalDisplay');
     const advanceInputEl = document.getElementById('advanceInput');
     const balanceDisplayEl = document.getElementById('balanceDisplay');
     const balanceCardEl = document.getElementById('balanceCard');
@@ -540,13 +1034,84 @@
 
     function showToast(msg) {
       toastEl.textContent = msg;
-      toastEl.classList.remove('opacity-0');
-      toastEl.classList.add('opacity-100');
+      toastEl.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toastEl.classList.remove('opacity-100');
-        toastEl.classList.add('opacity-0');
+        toastEl.classList.remove('show');
       }, 2200);
+    }
+
+    function getSavedOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setSavedOrders(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function saveCurrentOrderToHistory(showNotification = false) {
+      const validRows = rows.filter((r) => r.item.trim() || Number(r.qty) > 0 || Number(r.rate) > 0);
+      const hasCustomer = custNameEl.value.trim() || custCellEl.value.trim() || custAddressEl.value.trim();
+
+      if (validRows.length === 0 && !hasCustomer) {
+        if (showNotification) showToast('Enter customer or item details first');
+        return;
+      }
+
+      let totalQty = 0;
+      let totalAmt = 0;
+      validRows.forEach((r) => {
+        const q = Number(r.qty) || 0;
+        const rt = Number(r.rate) || 0;
+        totalQty += q;
+        totalAmt += q * rt;
+      });
+
+      const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
+      const grandTot = totalAmt + autoChg;
+      const adv = Math.max(0, Number(advanceInputEl.value) || 0);
+
+      const entry = {
+        orderNumber: currentOrderNumber,
+        date: orderDateEl.value,
+        name: custNameEl.value.trim() || 'Customer',
+        cell: custCellEl.value.trim(),
+        altPhone: custAltPhoneEl.value.trim(),
+        address: custAddressEl.value.trim(),
+        deliveryDate: deliveryDateEl.value.trim(),
+        deliveryTime: deliveryTimeEl.value.trim(),
+        autoCharges: autoChg,
+        advance: adv,
+        totalQty,
+        total: grandTot,
+        balance: grandTot - adv,
+        rows: validRows.length > 0 ? validRows : []
+      };
+
+      const list = getSavedOrders();
+      const existingIdx = list.findIndex((o) => o.orderNumber === currentOrderNumber);
+      if (existingIdx !== -1) {
+        list[existingIdx] = entry;
+      } else {
+        list.unshift(entry);
+      }
+      setSavedOrders(list.slice(0, 30));
+      renderHistory();
+      if (showNotification) showToast('Order saved to history');
+    }
+
+    function scheduleAutoSave() {
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        saveCurrentOrderToHistory(false);
+      }, 350);
     }
 
     function renderQuickChips() {
@@ -554,10 +1119,9 @@
       customItemListEl.innerHTML = '';
 
       quickItems.forEach((preset, idx) => {
-        const color = CHIP_COLORS[idx % CHIP_COLORS.length];
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `shrink-0 px-2.5 py-1 rounded-full border text-[11px] font-bold shadow-xs active:scale-95 transition ${color}`;
+        btn.className = `chip-btn chip-c${idx % 8}`;
         btn.textContent = `${preset.name} • ₹${preset.rate}`;
         btn.addEventListener('click', () => {
           const emptyIdx = rows.findIndex((r) => !r.item.trim() && !r.qty && !r.rate);
@@ -568,16 +1132,16 @@
           }
           renderRows();
           updateTotals();
+          scheduleAutoSave();
         });
         quickChipsEl.appendChild(btn);
 
         const tag = document.createElement('div');
-        tag.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-200 text-[11px] font-semibold text-slate-700';
+        tag.className = 'custom-tag';
         const label = document.createElement('span');
         label.textContent = `${preset.name} (₹${preset.rate})`;
         const rmBtn = document.createElement('button');
         rmBtn.type = 'button';
-        rmBtn.className = 'text-rose-500 hover:text-rose-700 font-bold ml-0.5';
         rmBtn.textContent = '×';
         rmBtn.addEventListener('click', () => {
           quickItems.splice(idx, 1);
@@ -615,9 +1179,9 @@
       totalWordsEl.textContent = numberToIndianWords(grandTotal);
 
       if (balance <= 0 && grandTotal > 0) {
-        balanceCardEl.className = 'rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white p-2.5 shadow-sm';
+        balanceCardEl.className = 'sum-card card-bal-paid';
       } else {
-        balanceCardEl.className = 'rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white p-2.5 shadow-sm';
+        balanceCardEl.className = 'sum-card card-bal-due';
       }
     }
 
@@ -625,66 +1189,67 @@
       itemsBodyEl.innerHTML = '';
       rows.forEach((row, idx) => {
         const tr = document.createElement('tr');
-        tr.className = `${ROW_TINTS[idx % ROW_TINTS.length]} hover:bg-indigo-50/70 transition-colors`;
+        tr.className = `row-t${idx % 4}`;
 
         const snoTd = document.createElement('td');
-        snoTd.className = 'py-1.5 px-1.5 text-center font-bold text-xs text-indigo-700 border-r border-indigo-100';
+        snoTd.className = 'td-sno';
         snoTd.textContent = idx + 1;
 
         const itemTd = document.createElement('td');
-        itemTd.className = 'py-1 px-1.5 border-r border-indigo-100';
         const itemInput = document.createElement('input');
         itemInput.type = 'text';
         itemInput.value = row.item;
         itemInput.placeholder = 'Item name';
-        itemInput.className = 'w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:bg-white rounded px-1 py-0.5';
+        itemInput.className = 'cell-input inp-item';
         itemInput.addEventListener('input', (e) => {
           rows[idx].item = e.target.value;
+          scheduleAutoSave();
         });
         itemTd.appendChild(itemInput);
 
         const qtyTd = document.createElement('td');
-        qtyTd.className = 'py-1 px-1 border-r border-indigo-100';
         const qtyInput = document.createElement('input');
         qtyInput.type = 'number';
         qtyInput.min = '0';
         qtyInput.step = 'any';
         qtyInput.value = row.qty !== '' && row.qty !== null && row.qty !== undefined ? row.qty : '';
         qtyInput.placeholder = '0';
-        qtyInput.className = 'w-full text-center bg-transparent text-xs sm:text-sm font-bold text-indigo-900 focus:outline-none focus:bg-white rounded px-1 py-0.5';
+        qtyInput.className = 'cell-input inp-qty';
         qtyInput.addEventListener('input', (e) => {
           rows[idx].qty = e.target.value === '' ? '' : Number(e.target.value);
           updateTotals();
+          scheduleAutoSave();
         });
         qtyTd.appendChild(qtyInput);
 
         const rateTd = document.createElement('td');
-        rateTd.className = 'py-1 px-1 border-r border-indigo-100';
         const rateInput = document.createElement('input');
         rateInput.type = 'number';
         rateInput.min = '0';
         rateInput.step = 'any';
         rateInput.value = row.rate !== '' && row.rate !== null && row.rate !== undefined ? row.rate : '';
         rateInput.placeholder = '0';
-        rateInput.className = 'w-full text-right bg-transparent text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:bg-white rounded px-1 py-0.5';
+        rateInput.className = 'cell-input inp-rate';
         rateInput.addEventListener('input', (e) => {
           rows[idx].rate = e.target.value === '' ? '' : Number(e.target.value);
           updateTotals();
+          scheduleAutoSave();
         });
         rateTd.appendChild(rateInput);
 
         const amtTd = document.createElement('td');
         amtTd.id = `rowAmt_${idx}`;
-        amtTd.className = 'py-1.5 px-2 text-right font-extrabold text-xs sm:text-sm text-emerald-700';
+        amtTd.className = 'td-amt';
         const amt = (Number(row.qty) || 0) * (Number(row.rate) || 0);
         amtTd.textContent = amt > 0 ? formatINR(amt) : '—';
 
         const delTd = document.createElement('td');
-        delTd.className = 'no-print py-1 px-1 text-center';
+        delTd.className = 'no-print';
+        delTd.style.textAlign = 'center';
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.title = 'Remove row';
-        delBtn.className = 'w-5 h-5 rounded-full text-rose-400 hover:bg-rose-100 hover:text-rose-700 font-bold text-xs leading-none transition';
+        delBtn.className = 'btn-del-row';
         delBtn.textContent = '×';
         delBtn.addEventListener('click', () => {
           if (rows.length === 1) {
@@ -694,29 +1259,13 @@
           }
           renderRows();
           updateTotals();
+          scheduleAutoSave();
         });
         delTd.appendChild(delBtn);
 
         tr.append(snoTd, itemTd, qtyTd, rateTd, amtTd, delTd);
         itemsBodyEl.appendChild(tr);
       });
-    }
-
-    function getSavedOrders() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function setSavedOrders(list) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {
-        // Ignore storage errors in restricted environments
-      }
     }
 
     function renderHistory() {
@@ -726,36 +1275,36 @@
 
       if (list.length === 0) {
         const empty = document.createElement('div');
-        empty.className = 'text-center py-3 text-slate-400 text-xs';
-        empty.textContent = 'No saved orders yet. Tap Save to store an order.';
+        empty.style.cssText = 'text-align:center; padding:10px; color:#94a3b8;';
+        empty.textContent = 'No saved orders yet. Orders auto-save as you type.';
         historyListEl.appendChild(empty);
         return;
       }
 
       list.forEach((order, idx) => {
         const card = document.createElement('div');
-        card.className = 'flex items-center justify-between gap-2 p-2 rounded-xl bg-indigo-50/60 border border-indigo-100';
+        card.className = 'history-item';
 
         const info = document.createElement('div');
-        info.className = 'min-w-0';
+        info.style.minWidth = '0';
         const title = document.createElement('div');
-        title.className = 'font-bold text-slate-800 truncate';
+        title.className = 'history-title';
         title.textContent = `${order.orderNumber ? order.orderNumber + ' • ' : ''}${order.name || 'Customer'} • ${formatINR(order.total)}`;
         const sub = document.createElement('div');
-        sub.className = 'text-[11px] text-slate-500';
+        sub.className = 'history-sub';
         sub.textContent = `${order.date || ''} • ${order.totalQty} items • Bal ${formatINR(order.balance)}`;
         info.append(title, sub);
 
         const actions = document.createElement('div');
-        actions.className = 'flex gap-1 shrink-0';
+        actions.className = 'history-actions';
         const loadBtn = document.createElement('button');
         loadBtn.type = 'button';
-        loadBtn.className = 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-[11px] hover:bg-indigo-700';
+        loadBtn.className = 'btn-load';
         loadBtn.textContent = 'Load';
         loadBtn.addEventListener('click', () => {
           currentOrderNumber = order.orderNumber || currentOrderNumber;
           orderNumberDisplayEl.textContent = currentOrderNumber;
-          orderDateEl.value = order.date || '';
+          orderDateEl.value = order.date || getTodayISO();
           custNameEl.value = order.name || '';
           custCellEl.value = order.cell || '';
           custAltPhoneEl.value = order.altPhone || '';
@@ -773,7 +1322,7 @@
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
-        delBtn.className = 'px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[11px] hover:bg-rose-200';
+        delBtn.className = 'btn-del-hist';
         delBtn.textContent = 'Del';
         delBtn.addEventListener('click', () => {
           const updated = getSavedOrders();
@@ -795,8 +1344,8 @@
       const cellStr = custCellEl.value.trim();
       const altPhoneStr = custAltPhoneEl.value.trim();
       const addrStr = custAddressEl.value.trim();
-      const delDateStr = deliveryDateEl.value || '';
-      const delTimeStr = deliveryTimeEl.value || '';
+      const delDateStr = deliveryDateEl.value.trim();
+      const delTimeStr = deliveryTimeEl.value.trim();
 
       let totalQty = 0;
       let totalAmt = 0;
@@ -847,62 +1396,9 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) {
-        // Ignore
-      }
+      try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
     }
-
-    document.getElementById('addRowBtn').addEventListener('click', () => {
-      rows.push({ item: '', qty: '', rate: '' });
-      renderRows();
-      updateTotals();
-    });
-
-    autoChargesInputEl.addEventListener('input', updateTotals);
-    advanceInputEl.addEventListener('input', updateTotals);
-
-    document.getElementById('saveOrderBtn').addEventListener('click', () => {
-      const validRows = rows.filter((r) => r.item.trim() || Number(r.qty) > 0 || Number(r.rate) > 0);
-      if (validRows.length === 0) {
-        showToast('Add at least one item before saving');
-        return;
-      }
-      let totalQty = 0;
-      let totalAmt = 0;
-      validRows.forEach((r) => {
-        const q = Number(r.qty) || 0;
-        const rt = Number(r.rate) || 0;
-        totalQty += q;
-        totalAmt += q * rt;
-      });
-      const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
-      const grandTot = totalAmt + autoChg;
-      const adv = Math.max(0, Number(advanceInputEl.value) || 0);
-      const entry = {
-        orderNumber: currentOrderNumber,
-        date: orderDateEl.value,
-        name: custNameEl.value.trim() || 'Customer',
-        cell: custCellEl.value.trim(),
-        altPhone: custAltPhoneEl.value.trim(),
-        address: custAddressEl.value.trim(),
-        deliveryDate: deliveryDateEl.value,
-        deliveryTime: deliveryTimeEl.value,
-        autoCharges: autoChg,
-        advance: adv,
-        totalQty,
-        total: grandTot,
-        balance: grandTot - adv,
-        rows: validRows
-      };
-      const list = getSavedOrders();
-      list.unshift(entry);
-      setSavedOrders(list.slice(0, 25));
-      renderHistory();
-      showToast('Order saved to history');
-    });
 
     function copyBillText() {
       const text = buildWhatsAppText();
@@ -914,10 +1410,344 @@
       return text;
     }
 
+    function getSafeFilename(ext) {
+      const namePart = (custNameEl.value.trim() || 'order').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const datePart = (orderDateEl.value || 'bill').replace(/[^0-9-]+/g, '');
+      return `${namePart}_${datePart}.${ext}`;
+    }
+
+    function renderBillCanvas() {
+      const activeRows = rows.filter((r) => r.item.trim() || Number(r.qty) > 0 || Number(r.rate) > 0);
+      const displayRows = activeRows.length > 0 ? activeRows : [{ item: '-', qty: 0, rate: 0 }];
+
+      const W = 720;
+      const rowH = 38;
+      const headerH = 92;
+      const custH = 142;
+      const tableHeadH = 40;
+      const tableFootH = 42;
+      const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
+      const summaryH = autoChg > 0 ? 182 : 148;
+      const H = headerH + custH + tableHeadH + displayRows.length * rowH + tableFootH + summaryH + 24;
+
+      const scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#c7d2fe';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(8, 8, W - 16, H - 16);
+
+      const grad = ctx.createLinearGradient(8, 8, W - 8, headerH);
+      grad.addColorStop(0, '#4f46e5');
+      grad.addColorStop(0.5, '#9333ea');
+      grad.addColorStop(1, '#ec4899');
+      ctx.fillStyle = grad;
+      ctx.fillRect(8, 8, W - 16, headerH - 8);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 26px system-ui, sans-serif';
+      ctx.fillText('ORDER FORM', 26, 46);
+      ctx.fillStyle = '#e0e7ff';
+      ctx.font = 'bold 14px system-ui, sans-serif';
+      ctx.fillText(`Order # ${currentOrderNumber}`, 26, 70);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(W - 185, 22, 160, 52);
+      ctx.fillStyle = '#e0e7ff';
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.fillText('DATE', W - 172, 40);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px system-ui, sans-serif';
+      ctx.fillText(orderDateEl.value || '-', W - 172, 62);
+
+      let y = headerH + 6;
+      ctx.fillStyle = '#eef2ff';
+      ctx.fillRect(10, y, W - 20, custH - 12);
+
+      ctx.fillStyle = '#4338ca';
+      ctx.font = 'bold 12px "Noto Sans Telugu", system-ui, sans-serif';
+      ctx.fillText('పేరు (Name):', 24, y + 26);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 15px system-ui, sans-serif';
+      ctx.fillText(custNameEl.value.trim() || '-', 122, y + 26);
+
+      ctx.fillStyle = '#be185d';
+      ctx.font = 'bold 12px "Noto Sans Telugu", system-ui, sans-serif';
+      ctx.fillText('సెల్ (Cell):', 410, y + 26);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 15px system-ui, sans-serif';
+      ctx.fillText(custCellEl.value.trim() || '-', 492, y + 26);
+
+      ctx.fillStyle = '#0f766e';
+      ctx.font = 'bold 12px "Noto Sans Telugu", system-ui, sans-serif';
+      ctx.fillText('అడ్రస్ (Address):', 24, y + 62);
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 14px system-ui, sans-serif';
+      ctx.fillText((custAddressEl.value.trim() || '-').slice(0, 32), 148, y + 62);
+
+      ctx.fillStyle = '#7e22ce';
+      ctx.font = 'bold 12px "Noto Sans Telugu", system-ui, sans-serif';
+      ctx.fillText('సెల్ 2 (Alt):', 410, y + 62);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 14px system-ui, sans-serif';
+      ctx.fillText(custAltPhoneEl.value.trim() || '-', 492, y + 62);
+
+      ctx.fillStyle = '#0369a1';
+      ctx.font = 'bold 12px system-ui, sans-serif';
+      ctx.fillText('Delivery Date:', 24, y + 98);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 14px system-ui, sans-serif';
+      ctx.fillText(deliveryDateEl.value.trim() || '-', 122, y + 98);
+
+      ctx.fillStyle = '#b45309';
+      ctx.font = 'bold 12px system-ui, sans-serif';
+      ctx.fillText('Delivery Time:', 410, y + 98);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 14px system-ui, sans-serif';
+      ctx.fillText(deliveryTimeEl.value.trim() || '-', 508, y + 98);
+
+      y = headerH + custH;
+      const thGrad = ctx.createLinearGradient(10, y, W - 10, y + tableHeadH);
+      thGrad.addColorStop(0, '#4338ca');
+      thGrad.addColorStop(1, '#2563eb');
+      ctx.fillStyle = thGrad;
+      ctx.fillRect(10, y, W - 20, tableHeadH);
+
+      const cols = { sno: 36, item: 90, qty: 410, rate: 530, amt: 685 };
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px "Noto Sans Telugu", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('నెం', cols.sno, y + 25);
+      ctx.textAlign = 'left';
+      ctx.fillText('వివరము', cols.item, y + 25);
+      ctx.textAlign = 'center';
+      ctx.fillText('Qty', cols.qty, y + 25);
+      ctx.textAlign = 'right';
+      ctx.fillText('రేటు', cols.rate, y + 25);
+      ctx.fillText('మొత్తం', cols.amt, y + 25);
+
+      y += tableHeadH;
+      let totalQty = 0;
+      let totalAmt = 0;
+      const rowBgs = ['#ffffff', '#f5f7ff', '#fdf2f8', '#f0fdfa'];
+
+      displayRows.forEach((r, idx) => {
+        const q = Number(r.qty) || 0;
+        const rt = Number(r.rate) || 0;
+        const amt = q * rt;
+        totalQty += q;
+        totalAmt += amt;
+
+        ctx.fillStyle = rowBgs[idx % rowBgs.length];
+        ctx.fillRect(10, y, W - 20, rowH);
+
+        ctx.strokeStyle = '#e0e7ff';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(10, y + rowH);
+        ctx.lineTo(W - 10, y + rowH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#4338ca';
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(idx + 1), cols.sno, y + 24);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(String(r.item || '-').slice(0, 32), cols.item, y + 24);
+
+        ctx.fillStyle = '#312e81';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(q), cols.qty, y + 24);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 14px system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(rt), cols.rate, y + 24);
+
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText(formatINR(amt), cols.amt, y + 24);
+
+        y += rowH;
+      });
+
+      ctx.fillStyle = '#eef2ff';
+      ctx.fillRect(10, y, W - 20, tableFootH);
+      ctx.fillStyle = '#1e1b4b';
+      ctx.font = 'bold 14px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Total Items', cols.item, y + 26);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(cols.qty - 22, y + 9, 44, 24);
+      ctx.fillStyle = '#451a03';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(totalQty), cols.qty, y + 26);
+
+      ctx.fillStyle = '#1e1b4b';
+      ctx.textAlign = 'right';
+      ctx.fillText(formatINR(totalAmt), cols.amt, y + 26);
+
+      y += tableFootH + 14;
+      if (autoChg > 0) {
+        ctx.fillStyle = '#f5f3ff';
+        ctx.fillRect(20, y, W - 40, 28);
+        ctx.fillStyle = '#5b21b6';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Auto Charges (Optional):', 32, y + 18);
+        ctx.textAlign = 'right';
+        ctx.fillText(formatINR(autoChg), W - 32, y + 18);
+        y += 36;
+      }
+
+      const grandTot = totalAmt + autoChg;
+      const adv = Math.max(0, Number(advanceInputEl.value) || 0);
+      const bal = grandTot - adv;
+      const cardW = (W - 60) / 3;
+
+      const cards = [
+        { label: 'TOTAL', val: formatINR(grandTot), c1: '#10b981', c2: '#0d9488' },
+        { label: 'ADVANCE', val: formatINR(adv), c1: '#f59e0b', c2: '#ea580c' },
+        { label: 'BALANCE', val: formatINR(bal), c1: bal <= 0 && grandTot > 0 ? '#10b981' : '#f43f5e', c2: bal <= 0 && grandTot > 0 ? '#16a34a' : '#db2777' }
+      ];
+
+      cards.forEach((c, i) => {
+        const cx = 20 + i * (cardW + 10);
+        const cg = ctx.createLinearGradient(cx, y, cx + cardW, y + 66);
+        cg.addColorStop(0, c.c1);
+        cg.addColorStop(1, c.c2);
+        ctx.fillStyle = cg;
+        ctx.fillRect(cx, y, cardW, 66);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(c.label, cx + 14, y + 23);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 20px system-ui, sans-serif';
+        ctx.fillText(c.val, cx + 14, y + 50);
+      });
+
+      y += 80;
+      ctx.fillStyle = '#eef2ff';
+      ctx.fillRect(20, y, W - 40, 34);
+      ctx.fillStyle = '#4f46e5';
+      ctx.font = 'bold 12px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('In Words:', 32, y + 21);
+      ctx.fillStyle = '#1e1b4b';
+      ctx.font = '600 12px system-ui, sans-serif';
+      ctx.fillText(numberToIndianWords(grandTot), 98, y + 21);
+
+      ctx.textAlign = 'left';
+      return canvas;
+    }
+
+    // Pure offline PDF builder (embeds JPEG canvas image into A4 PDF 1.4 without external libraries)
+    function canvasToPdfBlob(canvas) {
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const binStr = atob(dataUrl.split(',')[1]);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+      const pageW = 595.28;
+      const pageH = 841.89;
+      const margin = 28;
+      const maxW = pageW - margin * 2;
+      const maxH = pageH - margin * 2;
+      const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+      const drawW = (canvas.width * ratio).toFixed(2);
+      const drawH = (canvas.height * ratio).toFixed(2);
+      const offsetX = ((pageW - Number(drawW)) / 2).toFixed(2);
+      const offsetY = (pageH - margin - Number(drawH)).toFixed(2);
+
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushStr(str) {
+        const b = enc.encode(str);
+        chunks.push(b);
+        byteLen += b.length;
+      }
+
+      function startObj(id) {
+        offsets[id] = byteLen;
+        pushStr(`${id} 0 obj\n`);
+      }
+
+      pushStr('%PDF-1.4\n');
+      startObj(1);
+      pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      startObj(2);
+      pushStr('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      startObj(3);
+      pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+      startObj(4);
+      pushStr(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+      chunks.push(imgBytes);
+      byteLen += imgBytes.length;
+      pushStr('\nendstream\nendobj\n');
+
+      const contentStream = `q\n${drawW} 0 0 ${drawH} ${offsetX} ${offsetY} cm\n/Im0 Do\nQ\n`;
+      startObj(5);
+      pushStr(`<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+      const xrefOffset = byteLen;
+      pushStr('xref\n0 6\n0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    // Listeners
+    [orderDateEl, custNameEl, custCellEl, custAltPhoneEl, custAddressEl, deliveryDateEl, deliveryTimeEl].forEach((el) => {
+      el.addEventListener('input', scheduleAutoSave);
+    });
+
+    autoChargesInputEl.addEventListener('input', () => {
+      updateTotals();
+      scheduleAutoSave();
+    });
+
+    advanceInputEl.addEventListener('input', () => {
+      updateTotals();
+      scheduleAutoSave();
+    });
+
+    document.getElementById('addRowBtn').addEventListener('click', () => {
+      rows.push({ item: '', qty: '', rate: '' });
+      renderRows();
+      updateTotals();
+    });
+
+    document.getElementById('saveOrderBtn').addEventListener('click', () => {
+      saveCurrentOrderToHistory(true);
+    });
+
     document.getElementById('whatsappBtn').addEventListener('click', () => {
       const text = copyBillText();
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
       showToast('Opening WhatsApp');
     });
 
@@ -955,261 +1785,6 @@
       showToast('Quick item added');
     });
 
-    function getSafeFilename(ext) {
-      const namePart = (custNameEl.value.trim() || 'order').replace(/[^a-zA-Z0-9_-]+/g, '_');
-      const datePart = (orderDateEl.value || 'bill').replace(/[^0-9-]+/g, '');
-      return `${namePart}_${datePart}.${ext}`;
-    }
-
-    function renderBillCanvas() {
-      const activeRows = rows.filter((r) => r.item.trim() || Number(r.qty) > 0 || Number(r.rate) > 0);
-      const displayRows = activeRows.length > 0 ? activeRows : [{ item: '-', qty: 0, rate: 0 }];
-
-      const W = 720;
-      const rowH = 38;
-      const headerH = 92;
-      const custH = 142;
-      const tableHeadH = 40;
-      const tableFootH = 42;
-      const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
-      const summaryH = autoChg > 0 ? 182 : 148;
-      const H = headerH + custH + tableHeadH + displayRows.length * rowH + tableFootH + summaryH + 24;
-
-      const scale = 2;
-      const canvas = document.createElement('canvas');
-      canvas.width = W * scale;
-      canvas.height = H * scale;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(scale, scale);
-
-      // Background
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, W, H);
-
-      // Outer border
-      ctx.strokeStyle = '#c7d2fe';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(8, 8, W - 16, H - 16);
-
-      // Top gradient header
-      const grad = ctx.createLinearGradient(8, 8, W - 8, headerH);
-      grad.addColorStop(0, '#4f46e5');
-      grad.addColorStop(0.5, '#9333ea');
-      grad.addColorStop(1, '#ec4899');
-      ctx.fillStyle = grad;
-      ctx.fillRect(8, 8, W - 16, headerH - 8);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 26px Inter, sans-serif';
-      ctx.fillText('ORDER FORM', 26, 46);
-      ctx.fillStyle = '#e0e7ff';
-      ctx.font = 'bold 14px Inter, sans-serif';
-      ctx.fillText(`Order # ${currentOrderNumber}`, 26, 70);
-
-      // Date box
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.fillRect(W - 185, 22, 160, 52);
-      ctx.fillStyle = '#e0e7ff';
-      ctx.font = 'bold 11px Inter, sans-serif';
-      ctx.fillText('DATE', W - 172, 40);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 16px Inter, sans-serif';
-      ctx.fillText(orderDateEl.value || '-', W - 172, 62);
-
-      // Customer section
-      let y = headerH + 6;
-      ctx.fillStyle = '#eef2ff';
-      ctx.fillRect(10, y, W - 20, custH - 12);
-
-      ctx.fillStyle = '#4338ca';
-      ctx.font = 'bold 12px "Noto Sans Telugu", Inter, sans-serif';
-      ctx.fillText('పేరు (Name):', 24, y + 26);
-      ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 15px Inter, sans-serif';
-      ctx.fillText(custNameEl.value.trim() || '-', 122, y + 26);
-
-      ctx.fillStyle = '#be185d';
-      ctx.font = 'bold 12px "Noto Sans Telugu", Inter, sans-serif';
-      ctx.fillText('సెల్ (Cell):', 410, y + 26);
-      ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 15px Inter, sans-serif';
-      ctx.fillText(custCellEl.value.trim() || '-', 492, y + 26);
-
-      ctx.fillStyle = '#0f766e';
-      ctx.font = 'bold 12px "Noto Sans Telugu", Inter, sans-serif';
-      ctx.fillText('అడ్రస్ (Address):', 24, y + 62);
-      ctx.fillStyle = '#334155';
-      ctx.font = '600 14px Inter, sans-serif';
-      ctx.fillText((custAddressEl.value.trim() || '-').slice(0, 32), 148, y + 62);
-
-      ctx.fillStyle = '#7e22ce';
-      ctx.font = 'bold 12px "Noto Sans Telugu", Inter, sans-serif';
-      ctx.fillText('సెల్ 2 (Alt):', 410, y + 62);
-      ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 14px Inter, sans-serif';
-      ctx.fillText(custAltPhoneEl.value.trim() || '-', 492, y + 62);
-
-      ctx.fillStyle = '#0369a1';
-      ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillText('Delivery Date:', 24, y + 98);
-      ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 14px Inter, sans-serif';
-      ctx.fillText(deliveryDateEl.value || '-', 122, y + 98);
-
-      ctx.fillStyle = '#b45309';
-      ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillText('Delivery Time:', 410, y + 98);
-      ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 14px Inter, sans-serif';
-      ctx.fillText(deliveryTimeEl.value || '-', 508, y + 98);
-
-      // Table Header
-      y = headerH + custH;
-      const thGrad = ctx.createLinearGradient(10, y, W - 10, y + tableHeadH);
-      thGrad.addColorStop(0, '#4338ca');
-      thGrad.addColorStop(1, '#2563eb');
-      ctx.fillStyle = thGrad;
-      ctx.fillRect(10, y, W - 20, tableHeadH);
-
-      const cols = { sno: 36, item: 90, qty: 410, rate: 530, amt: 685 };
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 14px "Noto Sans Telugu", Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('నెం', cols.sno, y + 25);
-      ctx.textAlign = 'left';
-      ctx.fillText('వివరము', cols.item, y + 25);
-      ctx.textAlign = 'center';
-      ctx.fillText('Qty', cols.qty, y + 25);
-      ctx.textAlign = 'right';
-      ctx.fillText('రేటు', cols.rate, y + 25);
-      ctx.fillText('మొత్తం', cols.amt, y + 25);
-
-      // Rows
-      y += tableHeadH;
-      let totalQty = 0;
-      let totalAmt = 0;
-      const rowBgs = ['#ffffff', '#f5f7ff', '#fdf2f8', '#f0fdfa'];
-
-      displayRows.forEach((r, idx) => {
-        const q = Number(r.qty) || 0;
-        const rt = Number(r.rate) || 0;
-        const amt = q * rt;
-        totalQty += q;
-        totalAmt += amt;
-
-        ctx.fillStyle = rowBgs[idx % rowBgs.length];
-        ctx.fillRect(10, y, W - 20, rowH);
-
-        ctx.strokeStyle = '#e0e7ff';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(10, y + rowH);
-        ctx.lineTo(W - 10, y + rowH);
-        ctx.stroke();
-
-        ctx.fillStyle = '#4338ca';
-        ctx.font = 'bold 13px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(String(idx + 1), cols.sno, y + 24);
-
-        ctx.fillStyle = '#1e293b';
-        ctx.font = 'bold 14px Inter, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(String(r.item || '-').slice(0, 32), cols.item, y + 24);
-
-        ctx.fillStyle = '#312e81';
-        ctx.font = 'bold 14px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(String(q), cols.qty, y + 24);
-
-        ctx.fillStyle = '#475569';
-        ctx.font = '600 14px Inter, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(String(rt), cols.rate, y + 24);
-
-        ctx.fillStyle = '#047857';
-        ctx.font = 'bold 14px Inter, sans-serif';
-        ctx.fillText(formatINR(amt), cols.amt, y + 24);
-
-        y += rowH;
-      });
-
-      // Table Footer
-      ctx.fillStyle = '#eef2ff';
-      ctx.fillRect(10, y, W - 20, tableFootH);
-      ctx.fillStyle = '#1e1b4b';
-      ctx.font = 'bold 14px Inter, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('Total Items', cols.item, y + 26);
-
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillRect(cols.qty - 22, y + 9, 44, 24);
-      ctx.fillStyle = '#451a03';
-      ctx.textAlign = 'center';
-      ctx.fillText(String(totalQty), cols.qty, y + 26);
-
-      ctx.fillStyle = '#1e1b4b';
-      ctx.textAlign = 'right';
-      ctx.fillText(formatINR(totalAmt), cols.amt, y + 26);
-
-      // Summary Cards
-      y += tableFootH + 14;
-      if (autoChg > 0) {
-        ctx.fillStyle = '#f5f3ff';
-        ctx.fillRect(20, y, W - 40, 28);
-        ctx.fillStyle = '#5b21b6';
-        ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('Auto Charges (Optional):', 32, y + 18);
-        ctx.textAlign = 'right';
-        ctx.fillText(formatINR(autoChg), W - 32, y + 18);
-        y += 36;
-      }
-      const grandTot = totalAmt + autoChg;
-      const adv = Math.max(0, Number(advanceInputEl.value) || 0);
-      const bal = grandTot - adv;
-      const cardW = (W - 60) / 3;
-
-      const cards = [
-        { label: 'TOTAL', val: formatINR(grandTot), c1: '#10b981', c2: '#0d9488' },
-        { label: 'ADVANCE', val: formatINR(adv), c1: '#f59e0b', c2: '#ea580c' },
-        { label: 'BALANCE', val: formatINR(bal), c1: bal <= 0 && grandTot > 0 ? '#10b981' : '#f43f5e', c2: bal <= 0 && grandTot > 0 ? '#16a34a' : '#db2777' }
-      ];
-
-      cards.forEach((c, i) => {
-        const cx = 20 + i * (cardW + 10);
-        const cg = ctx.createLinearGradient(cx, y, cx + cardW, y + 66);
-        cg.addColorStop(0, c.c1);
-        cg.addColorStop(1, c.c2);
-        ctx.fillStyle = cg;
-        ctx.fillRect(cx, y, cardW, 66);
-
-        ctx.fillStyle = 'rgba(255,255,255,0.9)';
-        ctx.font = 'bold 11px Inter, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(c.label, cx + 14, y + 23);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 20px Inter, sans-serif';
-        ctx.fillText(c.val, cx + 14, y + 50);
-      });
-
-      // In Words
-      y += 80;
-      ctx.fillStyle = '#eef2ff';
-      ctx.fillRect(20, y, W - 40, 34);
-      ctx.fillStyle = '#4f46e5';
-      ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('In Words:', 32, y + 21);
-      ctx.fillStyle = '#1e1b4b';
-      ctx.font = '600 12px Inter, sans-serif';
-      ctx.fillText(numberToIndianWords(grandTot), 98, y + 21);
-
-      ctx.textAlign = 'left';
-      return canvas;
-    }
-
     document.getElementById('downloadImgBtn').addEventListener('click', () => {
       const canvas = renderBillCanvas();
       const link = document.createElement('a');
@@ -1221,26 +1796,14 @@
 
     document.getElementById('downloadPdfBtn').addEventListener('click', () => {
       const canvas = renderBillCanvas();
-      if (window.jspdf && window.jspdf.jsPDF) {
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/png');
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const pageW = pdf.internal.pageSize.getWidth();
-        const pageH = pdf.internal.pageSize.getHeight();
-        const margin = 10;
-        const maxW = pageW - margin * 2;
-        const maxH = pageH - margin * 2;
-        const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
-        const drawW = canvas.width * ratio;
-        const drawH = canvas.height * ratio;
-        const offsetX = (pageW - drawW) / 2;
-        pdf.addImage(imgData, 'PNG', offsetX, margin, drawW, drawH);
-        pdf.save(getSafeFilename('pdf'));
-        showToast('PDF downloaded');
-      } else {
-        window.print();
-        showToast('Opening Print / Save as PDF');
-      }
+      const blob = canvasToPdfBlob(canvas);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = getSafeFilename('pdf');
+      link.href = url;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast('PDF downloaded');
     });
 
     document.getElementById('printBtn').addEventListener('click', () => {
@@ -1249,17 +1812,17 @@
 
     document.getElementById('clearBtn').addEventListener('click', () => {
       clearConfirmBarEl.classList.remove('hidden');
-      clearConfirmBarEl.classList.add('flex');
     });
 
     document.getElementById('confirmClearNo').addEventListener('click', () => {
       clearConfirmBarEl.classList.add('hidden');
-      clearConfirmBarEl.classList.remove('flex');
     });
 
     document.getElementById('confirmClearYes').addEventListener('click', () => {
+      saveCurrentOrderToHistory(false);
       currentOrderNumber = formatOrderNumber(getNextOrderSeq(true));
       orderNumberDisplayEl.textContent = currentOrderNumber;
+      orderDateEl.value = getTodayISO();
       custNameEl.value = '';
       custCellEl.value = '';
       custAltPhoneEl.value = '';
@@ -1275,16 +1838,14 @@
         { item: '', qty: '', rate: '' }
       ];
       clearConfirmBarEl.classList.add('hidden');
-      clearConfirmBarEl.classList.remove('flex');
       renderRows();
       updateTotals();
       showToast('Ready for new order');
     });
 
-    // Initialize with sample from the attached bill pad
+    // Fresh empty form with today's auto date
     orderNumberDisplayEl.textContent = currentOrderNumber;
-    orderDateEl.value = '2026-12-04';
-    custNameEl.value = 'AKBAR';
+    orderDateEl.value = getTodayISO();
     renderQuickChips();
     renderRows();
     updateTotals();
