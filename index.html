@@ -21,7 +21,7 @@
     }
 
     .container {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
     }
 
@@ -114,13 +114,15 @@
     }
 
     .field-label {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 11px;
       font-weight: 700;
       margin-bottom: 3px;
     }
 
-    .field-label span {
+    .field-label span.sub {
       font-weight: 500;
       color: #94a3b8;
     }
@@ -421,43 +423,66 @@
       gap: 9px;
     }
 
-    .auto-charges-bar {
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .charge-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      border-radius: 11px;
+      padding: 6px 9px;
+    }
+
+    .box-old-bal {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+    }
+
+    .box-auto-chg {
       background: #f5f3ff;
       border: 1px solid #ddd6fe;
-      border-radius: 12px;
-      padding: 6px 12px;
     }
 
-    .auto-charges-bar label {
-      font-size: 12px;
+    .charge-lbl {
+      font-size: 11px;
       font-weight: 700;
-      color: #5b21b6;
+      line-height: 1.2;
     }
 
-    .auto-charges-bar label span {
+    .charge-lbl small {
+      display: block;
+      font-size: 9px;
       font-weight: 500;
-      color: #8b5cf6;
+      opacity: 0.85;
     }
+
+    .lbl-old { color: #9f1239; }
+    .lbl-auto { color: #5b21b6; }
 
     .currency-box {
       display: flex;
       align-items: center;
       background: #ffffff;
       border: 1px solid #ddd6fe;
-      border-radius: 8px;
-      padding: 4px 8px;
-      width: 110px;
+      border-radius: 7px;
+      padding: 4px 6px;
+      width: 78px;
+      flex-shrink: 0;
     }
 
+    .currency-box.old-b { border-color: #fecdd3; }
+    .currency-box.old-b span { color: #be123c; }
+
     .currency-box span {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: #7c3aed;
-      margin-right: 4px;
+      margin-right: 3px;
     }
 
     .currency-box input {
@@ -470,6 +495,69 @@
       color: #1e293b;
       outline: none;
     }
+
+    .fetch-old-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #fda4af;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .fetch-old-btn:hover { background: #fecdd3; }
+
+    /* Payment Mode & Remarks */
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pay-pills {
+      display: flex;
+      gap: 4px;
+    }
+
+    .pay-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pay-pill.active-cash { background: #059669; color: #ffffff; border-color: #059669; }
+    .pay-pill.active-upi { background: #4f46e5; color: #ffffff; border-color: #4f46e5; }
+    .pay-pill.active-credit { background: #e11d48; color: #ffffff; border-color: #e11d48; }
+
+    .remarks-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .remarks-input:focus { border-color: #6366f1; }
 
     .summary-cards {
       display: grid;
@@ -601,10 +689,10 @@
     .btn-yes { background: #e11d48; color: #fff; border: none; }
     .btn-no { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
 
-    /* History Card */
+    /* Day-Wise History Card */
     .history-card {
       margin-top: 12px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-radius: 16px;
       border: 1px solid #e0e7ff;
       padding: 12px;
@@ -615,6 +703,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 8px;
     }
 
@@ -635,11 +724,87 @@
       color: #4338ca;
     }
 
-    .history-list {
+    .history-controls {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .history-search {
+      flex: 1;
+      padding: 5px 9px;
+      font-size: 12px;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      background: #ffffff;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .filter-tab {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #c7d2fe;
+      background: #ffffff;
+      color: #4338ca;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+
+    .day-group {
+      margin-bottom: 10px;
+      border: 1px solid #e0e7ff;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .day-header {
+      background: linear-gradient(90deg, #eef2ff 0%, #f5f3ff 100%);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid #e0e7ff;
+    }
+
+    .day-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #312e81;
+    }
+
+    .day-stats {
+      font-size: 10px;
+      font-weight: 700;
+      color: #4338ca;
+    }
+
+    .btn-day-copy {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+      background: #ffffff;
+      color: #4338ca;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .day-orders {
+      padding: 6px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
+      gap: 5px;
     }
 
     .history-item {
@@ -647,18 +812,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 11px;
-      background: rgba(238, 242, 255, 0.65);
-      border: 1px solid #e0e7ff;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
     }
 
-    .history-title { font-weight: 700; color: #1e293b; }
+    .history-title { font-weight: 700; color: #1e293b; font-size: 12px; }
     .history-sub { font-size: 11px; color: #64748b; }
     .history-actions { display: flex; gap: 4px; flex-shrink: 0; }
 
     .btn-load {
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 7px;
       border: none;
       background: #4f46e5;
@@ -668,8 +833,19 @@
       cursor: pointer;
     }
 
-    .btn-del-hist {
+    .btn-repeat {
       padding: 4px 8px;
+      border-radius: 7px;
+      border: none;
+      background: #0d9488;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del-hist {
+      padding: 4px 7px;
       border-radius: 7px;
       border: none;
       background: #ffe4e6;
@@ -712,7 +888,7 @@
       body { background: #ffffff !important; padding: 0 !important; }
       .no-print { display: none !important; }
       .print-card { box-shadow: none !important; border: 1.5px solid #312e81 !important; max-width: 100% !important; }
-      .field-input, .cell-input { border-color: transparent !important; background: transparent !important; }
+      .field-input, .cell-input, .remarks-input { border-color: transparent !important; background: transparent !important; }
     }
   </style>
 </head>
@@ -734,25 +910,28 @@
         </div>
       </div>
 
-      <!-- Customer Info Section -->
+      <!-- Customer / Party Info Section -->
       <div class="cust-section">
         <div class="grid-2-uneven">
           <div>
-            <label for="custName" class="field-label lbl-indigo">పేరు <span>(Name)</span></label>
-            <input id="custName" type="text" placeholder="Customer Name" class="field-input" />
+            <label for="custName" class="field-label lbl-indigo">
+              <span>పేరు <span class="sub">(Party Name)</span></span>
+            </label>
+            <input id="custName" list="partyList" type="text" placeholder="Party / Shop Name" class="field-input" autocomplete="off" />
+            <datalist id="partyList"></datalist>
           </div>
           <div>
-            <label for="custCell" class="field-label lbl-pink">సెల్ <span>(Cell)</span></label>
+            <label for="custCell" class="field-label lbl-pink"><span>సెల్ <span class="sub">(Cell)</span></span></label>
             <input id="custCell" type="tel" placeholder="Phone No." class="field-input inp-pink" />
           </div>
         </div>
         <div class="grid-2-uneven">
           <div>
-            <label for="custAddress" class="field-label lbl-teal">అడ్రస్ <span>(Address)</span></label>
+            <label for="custAddress" class="field-label lbl-teal"><span>అడ్రస్ <span class="sub">(Address)</span></span></label>
             <input id="custAddress" type="text" placeholder="Shop / Village / Address" class="field-input inp-teal" />
           </div>
           <div>
-            <label for="custAltPhone" class="field-label lbl-purple">సెల్ 2 <span>(Alt Phone)</span></label>
+            <label for="custAltPhone" class="field-label lbl-purple"><span>సెల్ 2 <span class="sub">(Alt Phone)</span></span></label>
             <input id="custAltPhone" type="tel" placeholder="Alt Phone No." class="field-input inp-purple" />
           </div>
         </div>
@@ -785,7 +964,7 @@
         </div>
       </div>
 
-      <!-- Order Table (5 Columns matching pad: నెం | వివరము | Qty | రేటు | మొత్తం) -->
+      <!-- Order Table -->
       <div class="table-wrap">
         <table>
           <thead>
@@ -821,28 +1000,55 @@
 
       <!-- Summary Section -->
       <div class="summary-section">
-        <div class="auto-charges-bar">
-          <label for="autoChargesInput">Auto Charges <span>(Optional)</span></label>
-          <div class="currency-box">
-            <span>₹</span>
-            <input id="autoChargesInput" type="number" min="0" step="1" placeholder="0" />
+        <button id="fetchOldBalBtn" type="button" class="no-print fetch-old-btn hidden"></button>
+
+        <div class="extras-grid">
+          <div class="charge-box box-old-bal">
+            <label for="oldBalanceInput" class="charge-lbl lbl-old">
+              Old Balance
+              <small>పాత బాకీ (Optional)</small>
+            </label>
+            <div class="currency-box old-b">
+              <span>₹</span>
+              <input id="oldBalanceInput" type="number" min="0" step="1" placeholder="0" />
+            </div>
           </div>
+
+          <div class="charge-box box-auto-chg">
+            <label for="autoChargesInput" class="charge-lbl lbl-auto">
+              Auto Charges
+              <small>Optional</small>
+            </label>
+            <div class="currency-box">
+              <span>₹</span>
+              <input id="autoChargesInput" type="number" min="0" step="1" placeholder="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <div class="pay-pills" id="payModeGroup">
+            <button type="button" class="pay-pill active-cash" data-mode="Cash">Cash</button>
+            <button type="button" class="pay-pill" data-mode="UPI">UPI</button>
+            <button type="button" class="pay-pill" data-mode="Credit">Credit</button>
+          </div>
+          <input id="orderRemarks" type="text" placeholder="Remarks / Note (optional)" class="remarks-input" />
         </div>
 
         <div class="summary-cards">
           <div class="sum-card card-total">
-            <div class="sum-label">Total</div>
+            <div class="sum-label">Grand Total</div>
             <div id="grandTotalDisplay" class="sum-val">₹0</div>
           </div>
           <div class="sum-card card-adv">
-            <label for="advanceInput" class="sum-label">Advance</label>
+            <label for="advanceInput" class="sum-label">Advance / Paid</label>
             <div class="adv-input-wrap">
               <span>₹</span>
               <input id="advanceInput" type="number" min="0" step="1" placeholder="0" />
             </div>
           </div>
           <div id="balanceCard" class="sum-card card-bal-due">
-            <div class="sum-label">Balance</div>
+            <div class="sum-label">Net Balance</div>
             <div id="balanceDisplay" class="sum-val">₹0</div>
           </div>
         </div>
@@ -878,13 +1084,18 @@
       </div>
     </div>
 
-    <!-- Saved Orders History -->
+    <!-- Day-Wise Auto-Saved Orders History -->
     <div class="no-print history-card">
       <div class="history-head">
-        <h2>Saved Orders History (Auto-Saved)</h2>
+        <h2>Day-Wise Orders History (Auto-Saved)</h2>
         <span id="historyCount" class="history-badge">0</span>
       </div>
-      <div id="historyList" class="history-list"></div>
+      <div class="history-controls">
+        <input id="historySearch" type="text" placeholder="Search party name or order #..." class="history-search" />
+        <button id="filterAllBtn" type="button" class="filter-tab active">All Days</button>
+        <button id="filterTodayBtn" type="button" class="filter-tab">Today</button>
+      </div>
+      <div id="historyList"></div>
     </div>
   </div>
 
@@ -912,6 +1123,13 @@
       const m = String(now.getMonth() + 1).padStart(2, '0');
       const d = String(now.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return 'No Date';
+      if (iso === getTodayISO()) return `Today (${iso.split('-').reverse().join('/')})`;
+      const parts = iso.split('-');
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
     }
 
     function loadQuickItems() {
@@ -949,6 +1167,9 @@
 
     let quickItems = loadQuickItems();
     let currentOrderNumber = formatOrderNumber(getNextOrderSeq(false));
+    let currentPayMode = 'Cash';
+    let historyFilter = 'all';
+    let pendingFetchedOldBal = 0;
     let rows = [
       { item: '', qty: '', rate: '' },
       { item: '', qty: '', rate: '' },
@@ -961,6 +1182,7 @@
     const orderNumberDisplayEl = document.getElementById('orderNumberDisplay');
     const orderDateEl = document.getElementById('orderDate');
     const custNameEl = document.getElementById('custName');
+    const partyListEl = document.getElementById('partyList');
     const custCellEl = document.getElementById('custCell');
     const custAltPhoneEl = document.getElementById('custAltPhone');
     const custAddressEl = document.getElementById('custAddress');
@@ -969,7 +1191,10 @@
     const itemsBodyEl = document.getElementById('itemsBody');
     const totalQtyBadgeEl = document.getElementById('totalQtyBadge');
     const subTotalCellEl = document.getElementById('subTotalCell');
+    const oldBalanceInputEl = document.getElementById('oldBalanceInput');
+    const fetchOldBalBtnEl = document.getElementById('fetchOldBalBtn');
     const autoChargesInputEl = document.getElementById('autoChargesInput');
+    const orderRemarksEl = document.getElementById('orderRemarks');
     const grandTotalDisplayEl = document.getElementById('grandTotalDisplay');
     const advanceInputEl = document.getElementById('advanceInput');
     const balanceDisplayEl = document.getElementById('balanceDisplay');
@@ -982,6 +1207,9 @@
     const customItemListEl = document.getElementById('customItemList');
     const historyListEl = document.getElementById('historyList');
     const historyCountEl = document.getElementById('historyCount');
+    const historySearchEl = document.getElementById('historySearch');
+    const filterAllBtnEl = document.getElementById('filterAllBtn');
+    const filterTodayBtnEl = document.getElementById('filterTodayBtn');
     const clearConfirmBarEl = document.getElementById('clearConfirmBar');
     const toastEl = document.getElementById('toast');
 
@@ -1056,12 +1284,64 @@
       } catch (e) {}
     }
 
+    function refreshPartySuggestions() {
+      const list = getSavedOrders();
+      const seen = new Set();
+      partyListEl.innerHTML = '';
+      list.forEach((o) => {
+        const nm = (o.name || '').trim();
+        if (nm && nm !== 'Customer' && !seen.has(nm.toLowerCase())) {
+          seen.add(nm.toLowerCase());
+          const opt = document.createElement('option');
+          opt.value = nm;
+          partyListEl.appendChild(opt);
+        }
+      });
+    }
+
+    function checkPartyMatch() {
+      const typed = custNameEl.value.trim().toLowerCase();
+      if (!typed) {
+        fetchOldBalBtnEl.classList.add('hidden');
+        return;
+      }
+      const list = getSavedOrders();
+      const match = list.find((o) =>
+        o.orderNumber !== currentOrderNumber &&
+        (o.name || '').trim().toLowerCase() === typed
+      );
+      if (match) {
+        if (!custCellEl.value.trim() && match.cell) custCellEl.value = match.cell;
+        if (!custAltPhoneEl.value.trim() && match.altPhone) custAltPhoneEl.value = match.altPhone;
+        if (!custAddressEl.value.trim() && match.address) custAddressEl.value = match.address;
+        if (Number(match.balance) > 0 && !oldBalanceInputEl.value) {
+          pendingFetchedOldBal = Number(match.balance);
+          fetchOldBalBtnEl.textContent = `Use Previous Balance for ${match.name}: ${formatINR(pendingFetchedOldBal)}`;
+          fetchOldBalBtnEl.classList.remove('hidden');
+          return;
+        }
+      }
+      fetchOldBalBtnEl.classList.add('hidden');
+    }
+
+    function setPayMode(mode) {
+      currentPayMode = mode || 'Cash';
+      document.querySelectorAll('#payModeGroup .pay-pill').forEach((btn) => {
+        btn.className = 'pay-pill';
+        if (btn.dataset.mode === currentPayMode) {
+          if (currentPayMode === 'Cash') btn.classList.add('active-cash');
+          else if (currentPayMode === 'UPI') btn.classList.add('active-upi');
+          else btn.classList.add('active-credit');
+        }
+      });
+    }
+
     function saveCurrentOrderToHistory(showNotification = false) {
       const validRows = rows.filter((r) => r.item.trim() || Number(r.qty) > 0 || Number(r.rate) > 0);
       const hasCustomer = custNameEl.value.trim() || custCellEl.value.trim() || custAddressEl.value.trim();
 
       if (validRows.length === 0 && !hasCustomer) {
-        if (showNotification) showToast('Enter customer or item details first');
+        if (showNotification) showToast('Enter party or item details first');
         return;
       }
 
@@ -1074,22 +1354,27 @@
         totalAmt += q * rt;
       });
 
+      const oldBal = Math.max(0, Number(oldBalanceInputEl.value) || 0);
       const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
-      const grandTot = totalAmt + autoChg;
+      const grandTot = totalAmt + autoChg + oldBal;
       const adv = Math.max(0, Number(advanceInputEl.value) || 0);
 
       const entry = {
         orderNumber: currentOrderNumber,
-        date: orderDateEl.value,
+        date: orderDateEl.value || getTodayISO(),
         name: custNameEl.value.trim() || 'Customer',
         cell: custCellEl.value.trim(),
         altPhone: custAltPhoneEl.value.trim(),
         address: custAddressEl.value.trim(),
         deliveryDate: deliveryDateEl.value.trim(),
         deliveryTime: deliveryTimeEl.value.trim(),
+        oldBalance: oldBal,
         autoCharges: autoChg,
+        payMode: currentPayMode,
+        remarks: orderRemarksEl.value.trim(),
         advance: adv,
         totalQty,
+        subTotal: totalAmt,
         total: grandTot,
         balance: grandTot - adv,
         rows: validRows.length > 0 ? validRows : []
@@ -1102,7 +1387,8 @@
       } else {
         list.unshift(entry);
       }
-      setSavedOrders(list.slice(0, 30));
+      setSavedOrders(list.slice(0, 100));
+      refreshPartySuggestions();
       renderHistory();
       if (showNotification) showToast('Order saved to history');
     }
@@ -1167,8 +1453,9 @@
         if (amtEl) amtEl.textContent = amt > 0 ? formatINR(amt) : '—';
       });
 
+      const oldBalance = Math.max(0, Number(oldBalanceInputEl.value) || 0);
       const autoCharges = Math.max(0, Number(autoChargesInputEl.value) || 0);
-      const grandTotal = totalAmt + autoCharges;
+      const grandTotal = totalAmt + autoCharges + oldBalance;
       const advance = Math.max(0, Number(advanceInputEl.value) || 0);
       const balance = grandTotal - advance;
 
@@ -1268,73 +1555,176 @@
       });
     }
 
+    function loadOrderIntoForm(order, asRepeat = false) {
+      if (asRepeat) {
+        currentOrderNumber = formatOrderNumber(getNextOrderSeq(true));
+        orderDateEl.value = getTodayISO();
+        oldBalanceInputEl.value = Number(order.balance) > 0 ? order.balance : '';
+        advanceInputEl.value = '';
+      } else {
+        currentOrderNumber = order.orderNumber || currentOrderNumber;
+        orderDateEl.value = order.date || getTodayISO();
+        oldBalanceInputEl.value = order.oldBalance || '';
+        advanceInputEl.value = order.advance || '';
+      }
+      orderNumberDisplayEl.textContent = currentOrderNumber;
+      custNameEl.value = order.name || '';
+      custCellEl.value = order.cell || '';
+      custAltPhoneEl.value = order.altPhone || '';
+      custAddressEl.value = order.address || '';
+      deliveryDateEl.value = asRepeat ? '' : (order.deliveryDate || '');
+      deliveryTimeEl.value = asRepeat ? '' : (order.deliveryTime || '');
+      autoChargesInputEl.value = order.autoCharges || '';
+      orderRemarksEl.value = asRepeat ? '' : (order.remarks || '');
+      setPayMode(order.payMode || 'Cash');
+      rows = (order.rows || []).map((r) => ({ ...r }));
+      if (rows.length === 0) rows.push({ item: '', qty: '', rate: '' });
+      fetchOldBalBtnEl.classList.add('hidden');
+      renderRows();
+      updateTotals();
+      showToast(asRepeat ? 'Order repeated as new bill' : 'Order loaded');
+      if (asRepeat) scheduleAutoSave();
+    }
+
     function renderHistory() {
-      const list = getSavedOrders();
-      historyCountEl.textContent = list.length;
+      const allOrders = getSavedOrders();
+      const query = historySearchEl.value.trim().toLowerCase();
+      const today = getTodayISO();
+
+      const filtered = allOrders.filter((o) => {
+        if (historyFilter === 'today' && o.date !== today) return false;
+        if (!query) return true;
+        return (
+          (o.name || '').toLowerCase().includes(query) ||
+          (o.orderNumber || '').toLowerCase().includes(query) ||
+          (o.cell || '').toLowerCase().includes(query)
+        );
+      });
+
+      historyCountEl.textContent = filtered.length;
       historyListEl.innerHTML = '';
 
-      if (list.length === 0) {
+      if (filtered.length === 0) {
         const empty = document.createElement('div');
-        empty.style.cssText = 'text-align:center; padding:10px; color:#94a3b8;';
-        empty.textContent = 'No saved orders yet. Orders auto-save as you type.';
+        empty.style.cssText = 'text-align:center; padding:10px; color:#94a3b8; font-size:12px;';
+        empty.textContent = 'No orders found. Orders auto-save day-wise as you type.';
         historyListEl.appendChild(empty);
         return;
       }
 
-      list.forEach((order, idx) => {
-        const card = document.createElement('div');
-        card.className = 'history-item';
+      // Group day-wise
+      const groups = {};
+      filtered.forEach((o) => {
+        const key = o.date || 'No Date';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(o);
+      });
 
-        const info = document.createElement('div');
-        info.style.minWidth = '0';
-        const title = document.createElement('div');
-        title.className = 'history-title';
-        title.textContent = `${order.orderNumber ? order.orderNumber + ' • ' : ''}${order.name || 'Customer'} • ${formatINR(order.total)}`;
-        const sub = document.createElement('div');
-        sub.className = 'history-sub';
-        sub.textContent = `${order.date || ''} • ${order.totalQty} items • Bal ${formatINR(order.balance)}`;
-        info.append(title, sub);
+      const sortedDays = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
-        const actions = document.createElement('div');
-        actions.className = 'history-actions';
-        const loadBtn = document.createElement('button');
-        loadBtn.type = 'button';
-        loadBtn.className = 'btn-load';
-        loadBtn.textContent = 'Load';
-        loadBtn.addEventListener('click', () => {
-          currentOrderNumber = order.orderNumber || currentOrderNumber;
-          orderNumberDisplayEl.textContent = currentOrderNumber;
-          orderDateEl.value = order.date || getTodayISO();
-          custNameEl.value = order.name || '';
-          custCellEl.value = order.cell || '';
-          custAltPhoneEl.value = order.altPhone || '';
-          custAddressEl.value = order.address || '';
-          deliveryDateEl.value = order.deliveryDate || '';
-          deliveryTimeEl.value = order.deliveryTime || '';
-          autoChargesInputEl.value = order.autoCharges || '';
-          advanceInputEl.value = order.advance || '';
-          rows = (order.rows || []).map((r) => ({ ...r }));
-          if (rows.length === 0) rows.push({ item: '', qty: '', rate: '' });
-          renderRows();
-          updateTotals();
-          showToast('Order loaded');
+      sortedDays.forEach((dayKey) => {
+        const dayOrders = groups[dayKey];
+        let dayQty = 0;
+        let dayTotal = 0;
+        let dayBal = 0;
+        dayOrders.forEach((o) => {
+          dayQty += Number(o.totalQty) || 0;
+          dayTotal += Number(o.total) || 0;
+          dayBal += Number(o.balance) || 0;
         });
 
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'btn-del-hist';
-        delBtn.textContent = 'Del';
-        delBtn.addEventListener('click', () => {
-          const updated = getSavedOrders();
-          updated.splice(idx, 1);
-          setSavedOrders(updated);
-          renderHistory();
-          showToast('Order removed');
+        const groupEl = document.createElement('div');
+        groupEl.className = 'day-group';
+
+        const headerEl = document.createElement('div');
+        headerEl.className = 'day-header';
+
+        const left = document.createElement('div');
+        const titleEl = document.createElement('div');
+        titleEl.className = 'day-title';
+        titleEl.textContent = `${formatDisplayDate(dayKey)} (${dayOrders.length} orders)`;
+        const statsEl = document.createElement('div');
+        statsEl.className = 'day-stats';
+        statsEl.textContent = `Qty: ${dayQty} • Billed: ${formatINR(dayTotal)} • Due: ${formatINR(dayBal)}`;
+        left.append(titleEl, statsEl);
+
+        const copyDayBtn = document.createElement('button');
+        copyDayBtn.type = 'button';
+        copyDayBtn.className = 'btn-day-copy';
+        copyDayBtn.textContent = 'Copy Day';
+        copyDayBtn.addEventListener('click', () => {
+          const lines = [
+            `*Day Summary — ${formatDisplayDate(dayKey)}*`,
+            `Orders: ${dayOrders.length} | Total Qty: ${dayQty}`,
+            `Total Billed: ${formatINR(dayTotal)} | Total Due: ${formatINR(dayBal)}`,
+            '------------------------'
+          ];
+          dayOrders.forEach((o, i) => {
+            lines.push(`${i + 1}. ${o.orderNumber || ''} ${o.name} (${o.totalQty} qty) = ${formatINR(o.total)} | Bal: ${formatINR(o.balance)} [${o.payMode || 'Cash'}]`);
+          });
+          const txt = lines.join('\n');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(() => copyTextFallback(txt));
+          } else {
+            copyTextFallback(txt);
+          }
+          showToast('Day summary copied!');
         });
 
-        actions.append(loadBtn, delBtn);
-        card.append(info, actions);
-        historyListEl.appendChild(card);
+        headerEl.append(left, copyDayBtn);
+
+        const listWrap = document.createElement('div');
+        listWrap.className = 'day-orders';
+
+        dayOrders.forEach((order) => {
+          const card = document.createElement('div');
+          card.className = 'history-item';
+
+          const info = document.createElement('div');
+          info.style.minWidth = '0';
+          const title = document.createElement('div');
+          title.className = 'history-title';
+          title.textContent = `${order.orderNumber ? order.orderNumber + ' • ' : ''}${order.name || 'Customer'} • ${formatINR(order.total)}`;
+          const sub = document.createElement('div');
+          sub.className = 'history-sub';
+          const oldStr = Number(order.oldBalance) > 0 ? ` • Old ${formatINR(order.oldBalance)}` : '';
+          sub.textContent = `${order.totalQty} qty${oldStr} • Bal ${formatINR(order.balance)} • ${order.payMode || 'Cash'}`;
+          info.append(title, sub);
+
+          const actions = document.createElement('div');
+          actions.className = 'history-actions';
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'btn-load';
+          loadBtn.textContent = 'Load';
+          loadBtn.addEventListener('click', () => loadOrderIntoForm(order, false));
+
+          const repeatBtn = document.createElement('button');
+          repeatBtn.type = 'button';
+          repeatBtn.className = 'btn-repeat';
+          repeatBtn.textContent = 'Repeat';
+          repeatBtn.addEventListener('click', () => loadOrderIntoForm(order, true));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-del-hist';
+          delBtn.textContent = 'Del';
+          delBtn.addEventListener('click', () => {
+            const updated = getSavedOrders().filter((x) => x.orderNumber !== order.orderNumber);
+            setSavedOrders(updated);
+            refreshPartySuggestions();
+            renderHistory();
+            showToast('Order removed');
+          });
+
+          actions.append(loadBtn, repeatBtn, delBtn);
+          card.append(info, actions);
+          listWrap.appendChild(card);
+        });
+
+        groupEl.append(headerEl, listWrap);
+        historyListEl.appendChild(groupEl);
       });
     }
 
@@ -1346,17 +1736,18 @@
       const addrStr = custAddressEl.value.trim();
       const delDateStr = deliveryDateEl.value.trim();
       const delTimeStr = deliveryTimeEl.value.trim();
+      const remStr = orderRemarksEl.value.trim();
 
       let totalQty = 0;
       let totalAmt = 0;
       const lines = [
         `*ORDER FORM (${currentOrderNumber})*`,
         `Date: ${dateStr}`,
-        `పేరు: ${nameStr}`
+        `Party: ${nameStr}`
       ];
-      if (cellStr) lines.push(`సెల్: ${cellStr}`);
-      if (altPhoneStr) lines.push(`సెల్ 2: ${altPhoneStr}`);
-      if (addrStr) lines.push(`అడ్రస్: ${addrStr}`);
+      if (cellStr) lines.push(`Cell: ${cellStr}`);
+      if (altPhoneStr) lines.push(`Alt Phone: ${altPhoneStr}`);
+      if (addrStr) lines.push(`Address: ${addrStr}`);
       if (delDateStr || delTimeStr) {
         lines.push(`Delivery: ${[delDateStr, delTimeStr].filter(Boolean).join(' ')}`);
       }
@@ -1373,19 +1764,21 @@
         lines.push(`${sno++}. ${r.item || 'Item'} | ${q} × ₹${rt} = *${formatINR(amt)}*`);
       });
 
+      const oldBal = Math.max(0, Number(oldBalanceInputEl.value) || 0);
       const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
-      const grandTot = totalAmt + autoChg;
+      const grandTot = totalAmt + autoChg + oldBal;
       const adv = Math.max(0, Number(advanceInputEl.value) || 0);
       const bal = grandTot - adv;
+
       lines.push('------------------------');
-      lines.push(`Total Qty: ${totalQty}`);
-      if (autoChg > 0) {
-        lines.push(`Subtotal: ${formatINR(totalAmt)}`);
-        lines.push(`Auto Charges: ${formatINR(autoChg)}`);
-      }
-      lines.push(`*Total: ${formatINR(grandTot)}*`);
-      if (adv > 0) lines.push(`Advance: ${formatINR(adv)}`);
-      lines.push(`*Balance: ${formatINR(bal)}*`);
+      lines.push(`Total Qty: ${totalQty} | Mode: ${currentPayMode}`);
+      if (autoChg > 0 || oldBal > 0) lines.push(`Items Subtotal: ${formatINR(totalAmt)}`);
+      if (autoChg > 0) lines.push(`Auto Charges: ${formatINR(autoChg)}`);
+      if (oldBal > 0) lines.push(`Old Balance: ${formatINR(oldBal)}`);
+      lines.push(`*Grand Total: ${formatINR(grandTot)}*`);
+      if (adv > 0) lines.push(`Advance / Paid: ${formatINR(adv)}`);
+      lines.push(`*Net Balance: ${formatINR(bal)}*`);
+      if (remStr) lines.push(`Note: ${remStr}`);
       return lines.join('\n');
     }
 
@@ -1426,8 +1819,12 @@
       const custH = 142;
       const tableHeadH = 40;
       const tableFootH = 42;
+      const oldBal = Math.max(0, Number(oldBalanceInputEl.value) || 0);
       const autoChg = Math.max(0, Number(autoChargesInputEl.value) || 0);
-      const summaryH = autoChg > 0 ? 182 : 148;
+      let extraLines = 0;
+      if (oldBal > 0) extraLines += 32;
+      if (autoChg > 0) extraLines += 32;
+      const summaryH = 160 + extraLines;
       const H = headerH + custH + tableHeadH + displayRows.length * rowH + tableFootH + summaryH + 24;
 
       const scale = 2;
@@ -1456,7 +1853,7 @@
       ctx.fillText('ORDER FORM', 26, 46);
       ctx.fillStyle = '#e0e7ff';
       ctx.font = 'bold 14px system-ui, sans-serif';
-      ctx.fillText(`Order # ${currentOrderNumber}`, 26, 70);
+      ctx.fillText(`Order # ${currentOrderNumber}  •  ${currentPayMode}`, 26, 70);
 
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
       ctx.fillRect(W - 185, 22, 160, 52);
@@ -1473,7 +1870,7 @@
 
       ctx.fillStyle = '#4338ca';
       ctx.font = 'bold 12px "Noto Sans Telugu", system-ui, sans-serif';
-      ctx.fillText('పేరు (Name):', 24, y + 26);
+      ctx.fillText('పేరు (Party):', 24, y + 26);
       ctx.fillStyle = '#1e293b';
       ctx.font = 'bold 15px system-ui, sans-serif';
       ctx.fillText(custNameEl.value.trim() || '-', 122, y + 26);
@@ -1599,28 +1996,39 @@
       ctx.textAlign = 'right';
       ctx.fillText(formatINR(totalAmt), cols.amt, y + 26);
 
-      y += tableFootH + 14;
+      y += tableFootH + 12;
+      if (oldBal > 0) {
+        ctx.fillStyle = '#fff1f2';
+        ctx.fillRect(20, y, W - 40, 26);
+        ctx.fillStyle = '#9f1239';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Old Balance (పాత బాకీ):', 32, y + 17);
+        ctx.textAlign = 'right';
+        ctx.fillText(formatINR(oldBal), W - 32, y + 17);
+        y += 32;
+      }
       if (autoChg > 0) {
         ctx.fillStyle = '#f5f3ff';
-        ctx.fillRect(20, y, W - 40, 28);
+        ctx.fillRect(20, y, W - 40, 26);
         ctx.fillStyle = '#5b21b6';
         ctx.font = 'bold 12px system-ui, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('Auto Charges (Optional):', 32, y + 18);
+        ctx.fillText('Auto Charges (Optional):', 32, y + 17);
         ctx.textAlign = 'right';
-        ctx.fillText(formatINR(autoChg), W - 32, y + 18);
-        y += 36;
+        ctx.fillText(formatINR(autoChg), W - 32, y + 17);
+        y += 32;
       }
 
-      const grandTot = totalAmt + autoChg;
+      const grandTot = totalAmt + autoChg + oldBal;
       const adv = Math.max(0, Number(advanceInputEl.value) || 0);
       const bal = grandTot - adv;
       const cardW = (W - 60) / 3;
 
       const cards = [
-        { label: 'TOTAL', val: formatINR(grandTot), c1: '#10b981', c2: '#0d9488' },
-        { label: 'ADVANCE', val: formatINR(adv), c1: '#f59e0b', c2: '#ea580c' },
-        { label: 'BALANCE', val: formatINR(bal), c1: bal <= 0 && grandTot > 0 ? '#10b981' : '#f43f5e', c2: bal <= 0 && grandTot > 0 ? '#16a34a' : '#db2777' }
+        { label: 'GRAND TOTAL', val: formatINR(grandTot), c1: '#10b981', c2: '#0d9488' },
+        { label: 'ADVANCE / PAID', val: formatINR(adv), c1: '#f59e0b', c2: '#ea580c' },
+        { label: 'NET BALANCE', val: formatINR(bal), c1: bal <= 0 && grandTot > 0 ? '#10b981' : '#f43f5e', c2: bal <= 0 && grandTot > 0 ? '#16a34a' : '#db2777' }
       ];
 
       cards.forEach((c, i) => {
@@ -1641,7 +2049,7 @@
         ctx.fillText(c.val, cx + 14, y + 50);
       });
 
-      y += 80;
+      y += 78;
       ctx.fillStyle = '#eef2ff';
       ctx.fillRect(20, y, W - 40, 34);
       ctx.fillStyle = '#4f46e5';
@@ -1656,7 +2064,6 @@
       return canvas;
     }
 
-    // Pure offline PDF builder (embeds JPEG canvas image into A4 PDF 1.4 without external libraries)
     function canvasToPdfBlob(canvas) {
       const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
       const binStr = atob(dataUrl.split(',')[1]);
@@ -1721,8 +2128,27 @@
     }
 
     // Listeners
-    [orderDateEl, custNameEl, custCellEl, custAltPhoneEl, custAddressEl, deliveryDateEl, deliveryTimeEl].forEach((el) => {
+    custNameEl.addEventListener('input', () => {
+      checkPartyMatch();
+      scheduleAutoSave();
+    });
+
+    [orderDateEl, custCellEl, custAltPhoneEl, custAddressEl, deliveryDateEl, deliveryTimeEl, orderRemarksEl].forEach((el) => {
       el.addEventListener('input', scheduleAutoSave);
+    });
+
+    oldBalanceInputEl.addEventListener('input', () => {
+      fetchOldBalBtnEl.classList.add('hidden');
+      updateTotals();
+      scheduleAutoSave();
+    });
+
+    fetchOldBalBtnEl.addEventListener('click', () => {
+      oldBalanceInputEl.value = pendingFetchedOldBal;
+      fetchOldBalBtnEl.classList.add('hidden');
+      updateTotals();
+      scheduleAutoSave();
+      showToast('Previous balance added');
     });
 
     autoChargesInputEl.addEventListener('input', () => {
@@ -1733,6 +2159,29 @@
     advanceInputEl.addEventListener('input', () => {
       updateTotals();
       scheduleAutoSave();
+    });
+
+    document.querySelectorAll('#payModeGroup .pay-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setPayMode(btn.dataset.mode);
+        scheduleAutoSave();
+      });
+    });
+
+    historySearchEl.addEventListener('input', renderHistory);
+
+    filterAllBtnEl.addEventListener('click', () => {
+      historyFilter = 'all';
+      filterAllBtnEl.classList.add('active');
+      filterTodayBtnEl.classList.remove('active');
+      renderHistory();
+    });
+
+    filterTodayBtnEl.addEventListener('click', () => {
+      historyFilter = 'today';
+      filterTodayBtnEl.classList.add('active');
+      filterAllBtnEl.classList.remove('active');
+      renderHistory();
     });
 
     document.getElementById('addRowBtn').addEventListener('click', () => {
@@ -1829,8 +2278,12 @@
       custAddressEl.value = '';
       deliveryDateEl.value = '';
       deliveryTimeEl.value = '';
+      oldBalanceInputEl.value = '';
       autoChargesInputEl.value = '';
+      orderRemarksEl.value = '';
       advanceInputEl.value = '';
+      setPayMode('Cash');
+      fetchOldBalBtnEl.classList.add('hidden');
       rows = [
         { item: '', qty: '', rate: '' },
         { item: '', qty: '', rate: '' },
@@ -1843,12 +2296,14 @@
       showToast('Ready for new order');
     });
 
-    // Fresh empty form with today's auto date
+    // Initialize
     orderNumberDisplayEl.textContent = currentOrderNumber;
     orderDateEl.value = getTodayISO();
+    setPayMode('Cash');
     renderQuickChips();
     renderRows();
     updateTotals();
+    refreshPartySuggestions();
     renderHistory();
   </script>
 </body>
